@@ -56,7 +56,6 @@ input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;borde
 .ghost{font-size:17px;font-weight:500;background:var(--cream);color:var(--ink);border:3px solid var(--gd);border-radius:20px;padding:10px 22px;min-height:48px}
 #sErr{color:#a3123f;font-weight:600;min-height:22px}
 #endScr h1{margin:0;font-size:clamp(30px,9vw,44px);line-height:1.05;color:var(--gd)}
-#eSub{font-weight:600;font-size:20px;color:#a3123f}
 .pulse{animation:pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .bob{animation:bob 2.6s ease-in-out infinite}
@@ -115,7 +114,6 @@ input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;borde
 <div id="endScr" class="full" hidden>
   <svg class="hero" id="eHero" viewBox="-170 -215 340 230"></svg>
   <h1 id="eT"></h1>
-  <p id="eSub"></p>
   <p id="eTxt"></p>
   <button class="big" id="bAgain"></button>
 </div>
@@ -169,7 +167,7 @@ band:'D Grille-Band stimmt grad ihri Instrumänt.',cake_got:'En Flüügechueche!
 pr_hello:'{name}! Du bisch da! Hesch mini drü Gschänkli debii?',pr_how:'Gib sie mir eis nach em andere: zersch s Gschänkli tippe, denn mich.',
 pr_flower:'E goldigi Bluem – fascht so schön wie du.',pr_crystal:'En Chrischtall – er glänzt wie dini Auge.',
 pr_cake:'En Flüügechueche! Du kennsch mich eifach.',pr_ready:'Jetzt fehlt nur no eis…',lotus:'Mmmh, wie das schmöckt…',
-end_sub:'Für immer zäme',end_txt:'Und wenn sie nöd gstorbe sind, denn quaked sie hüt no – zäme.',again:'Nomal spiele',
+end_txt:'Und wenn sie nöd gstorbe sind, denn quaked sie hüt no – zäme.',again:'Nomal spiele',
 h_flies:'Flüüge verstecked sich gärn. Lueg under Blätter, Stei und Blueme – und im Schilf.',
 h_toad:'Dä alt Chrott hät Hunger. Tipp d Flüüge im Säckli aa und denn ihn.',h_boat:'Tipp s Böötli im Säckli aa und denn s Wasser.',
 h_snail:'Red mit de Schnägg. Bi Rätsel hilft s, Wort für Wort z dänke.',h_flower:'D Brugg isch frei. Hol d Goldbluem!',
@@ -212,7 +210,7 @@ band:'L’orchestre de grillons accorde ses instruments.',cake_got:'Un gâteau a
 pr_hello:'{name} ! Te voilà ! Tu as apporté mes trois petits cadeaux ?',pr_how:'Donne-les-moi un par un : touche le cadeau, puis moi.',
 pr_flower:'Une fleur dorée… presque aussi belle que toi.',pr_crystal:'Un cristal… il brille comme tes yeux.',
 pr_cake:'Un gâteau aux mouches ! Tu me connais si bien.',pr_ready:'Il ne manque plus qu’une chose…',lotus:'Mmmh, quel doux parfum…',
-end_sub:'Pour toujours ensemble',end_txt:'Et ils vécurent heureux et eurent beaucoup de têtards.',again:'Rejouer',
+end_txt:'Et ils vécurent heureux et eurent beaucoup de têtards.',again:'Rejouer',
 h_flies:'Les mouches aiment se cacher. Regarde sous les feuilles, les pierres, les fleurs… et dans les roseaux.',
 h_toad:'Le vieux crapaud a faim. Touche les mouches dans le sac, puis lui.',h_boat:'Touche le bateau dans le sac, puis l’eau.',
 h_snail:'Parle à l’escargot. Pour les devinettes, pense mot par mot.',h_flower:'Le pont est libre. Va chercher la fleur dorée !',
@@ -637,7 +635,7 @@ function kiss(){const f=fs();busy=true;
     later(()=>{busy=false;endScreen()},4200)})})}
 function endScreen(){$('eHero').innerHTML=`<g transform="translate(-48 0)">${flora('kiss')}</g><g transform="translate(48 0) scale(-1 1)">${prince('kiss','down')}</g>
 <g class="pulse"><path transform="translate(0 -175) scale(2.4)" d="${HEART}" fill="#ff4d79" stroke="#a3123f" stroke-width="1"/></g>`;
-  $('eT').textContent=`${S.name} & ${S.prince}`;$('eSub').textContent=t('end_sub');$('eTxt').textContent=t('end_txt');$('bAgain').textContent=t('again');$('endScr').hidden=false}
+  $('eT').textContent=`${S.name} & ${S.prince}`;$('eTxt').textContent=t('end_txt');$('bAgain').textContent=t('again');$('endScr').hidden=false}
 
 /* ---------- scene control ---------- */
 function redraw(){const sc=SC[S.scene];if(sc&&sc.draw)world.innerHTML=sc.draw()}
@@ -664,7 +662,7 @@ function applyLang(){document.documentElement.lang=S.lang==='fr'?'fr':'de-CH';do
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   const resume=S.name&&S.scene!=='start';$('bGo').textContent=resume?t('newgame'):t('start');$('bCont').hidden=!resume;$('bCont').textContent=t('cont');
   if(S.scene!=='start'){$('stitle').textContent=t('s_'+S.scene);redraw()}renderInv();
-  if(!$('endScr').hidden){$('eSub').textContent=t('end_sub');$('eTxt').textContent=t('end_txt');$('bAgain').textContent=t('again')}}
+  if(!$('endScr').hidden){$('eTxt').textContent=t('end_txt');$('bAgain').textContent=t('again')}}
 $('bLang').onclick=()=>{S.lang=S.lang==='fr'?'gsw':'fr';save();applyLang()};
 $('bSnd').onclick=()=>{S.mute=!S.mute;save();applyLang();if(!S.mute){AC();snd.croak()}};
 $('bHint').onclick=()=>{if(dOpen||S.scene==='start')return;AC();talk([[t('w_hint'),t(SC[S.scene].hint())]])};
