@@ -771,7 +771,7 @@ $('bLang').onclick=()=>{S.lang=S.lang==='fr'?'gsw':'fr';save();applyLang()};
 $('bSnd').onclick=()=>{S.mute=!S.mute;save();applyLang();if(!S.mute){AC();snd.croak()}};
 $('bHint').onclick=()=>{if(dOpen||S.scene==='start')return;AC();talk([[t('w_hint'),t(SC[S.scene].hint())]])};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();applyLang()});
-function begin(name){const keep={lang:S.lang,mute:S.mute};S=Object.assign(fresh(),keep,{name});save();$('startScr').hidden=true;$('endScr').hidden=true;AC();snd.croak();go('pond')}
+function begin(name){const keep={lang:S.lang,mute:S.mute};S=Object.assign(fresh(),keep,{name});if(name.toLowerCase()==='diane')S.prince='Ändu';save();$('startScr').hidden=true;$('endScr').hidden=true;AC();snd.croak();go('pond')}
 $('bGo').onclick=()=>{const n=$('nm').value.trim();if(!n){$('sErr').textContent=t('need_name');$('nm').focus();return}begin(n)};
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('bGo').click()});
 $('nm').addEventListener('input',()=>{$('sErr').textContent=''});
