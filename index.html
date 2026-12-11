@@ -94,7 +94,7 @@ input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;borde
         <radialGradient id="gold" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#e8b93a"/></radialGradient>
         <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <g id="world"></g><g id="under"></g><g id="actor"></g><g id="fx" pointer-events="none"></g>
+      <g id="world"></g><g id="under"></g><g id="actor"></g><g id="front"></g><g id="fx" pointer-events="none"></g>
     </svg>
     <div id="banner"></div>
   </main>
@@ -136,7 +136,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- texts ---------- */
 const T={gsw:{
-title:'Fröschlies',w_guard:'Dä Muurwächter',wall_high:'D Muur isch viel z höch zum Ufehüpfe.',cr_wrong_inst:'Fast! Aber eis Instrumänt hät nöd gstimmt. Nomal!',gd_hello:'Halt! Ich bi dä Muurwächter. Ufe zum {prince} dörf nur, wer mir drü Schätz bringt.',gd_how:'Öppis Goldigs, öppis wo lüüchtet und öppis Feins zum Ässe. Tipp dä Schatz im Säckli aa und denn mich.',gd_flower:'E goldigi Bluem! Die bring ich hüt Abig minere Frau.',gd_crystal:'En lüüchtende Chrischtall – perfekt für mini Nachtwach.',gd_cake:'En Flüügechueche! Min Lieblingschueche!',gd_more:'Merci! Jetzt fehled no {n}.',gd_ready:'Alli drü Schätz! Abgmacht isch abgmacht – ich stell dir d Leitere ane.',gd_after:'Uf gahts! Er wartet scho lang.',pr_call:'{name}! Ich bi da obe! Lass dich vom Wächter nöd abschrecke.',pr_top:'{name}! Du hesch es würkli gschafft. Ich ha so uf dich gwartet…',h_ladder:'D Leitere staht. Tipp druf und chlätter ufe!',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wer bisch du?',name_ph:'Dini Name',
+title:'Fröschlies',vine_look:'Die Ranke gsehnd stabil us – a dene chan ich ufechlättere!',h_vine:'S Tor isch offe. Hüpf dure und chlätter a de Ranke d Muur uf!',gate_closed:'S Tor isch zue. Dä Wächter laht mich nöd dure.',w_guard:'Dä Torwächter',wall_high:'D Muur isch viel z höch zum Ufehüpfe.',cr_wrong_inst:'Fast! Aber eis Instrumänt hät nöd gstimmt. Nomal!',gd_hello:'Halt! Ich bi dä Torwächter. Dure und ufe zum {prince} dörf nur, wer mir drü Schätz bringt.',gd_how:'Öppis Goldigs, öppis wo lüüchtet und öppis Feins zum Ässe. Tipp dä Schatz im Säckli aa und denn mich.',gd_flower:'E goldigi Bluem! Die bring ich hüt Abig minere Frau.',gd_crystal:'En lüüchtende Chrischtall – perfekt für mini Nachtwach.',gd_cake:'En Flüügechueche! Min Lieblingschueche!',gd_more:'Merci! Jetzt fehled no {n}.',gd_ready:'Alli drü Schätz! Abgmacht isch abgmacht – ich mach dir s Tor uf.',gd_after:'Uf gahts! Er wartet scho lang.',pr_call:'{name}! Ich bi da obe! Lass dich vom Wächter nöd abschrecke.',pr_top:'{name}! Du hesch es würkli gschafft. Ich ha so uf dich gwartet…',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wer bisch du?',name_ph:'Dini Name',
 start:'Los gahts!',newgame:'Neu afange',cont:'Wiiterspiele als {name}',need_name:'Gib zersch dini Name ii.',
 tap:'tippe zum wiiter ›',bag_empty:'Dis Säckli isch no leer.',pick_target:'Wo wotsch es bruuche?',use_fail:'Das bringt da nüt.',
 next:'Wiiter',kiss:'Es Müntschi gä',
@@ -179,7 +179,7 @@ h_cave:'Tipp d Königin aa. Säg d Reihefolg lislig vor dich hii.',h_stage:'Tipp
 h_collect:'Tipp uf dä Schatz zum en iipacke.',h_exit:'Tipp uf s gääle Schild zum wiitergah.',
 h_final:'Gib em Wächter d Schätz: zersch dä Schatz im Säckli tippe, denn ihn.',h_kiss:'Du weisch, was z tue isch… tipp ufs Härz.',h_map:'Tipp uf dä Ort, wo blinkt.'
 },fr:{
-title:'Fröschlies',w_guard:'Le garde du rempart',wall_high:'Le mur est bien trop haut pour sauter.',cr_wrong_inst:'Presque ! Mais un instrument n’était pas le bon. Encore !',gd_hello:'Halte ! Je suis le garde du rempart. Seuls ceux qui m’apportent trois trésors peuvent monter voir {prince}.',gd_how:'Quelque chose de doré, quelque chose qui brille et quelque chose de bon à manger. Touche le trésor dans le sac, puis moi.',gd_flower:'Une fleur dorée ! Je l’offrirai à ma femme ce soir.',gd_crystal:'Un cristal lumineux – parfait pour ma garde de nuit.',gd_cake:'Un gâteau aux mouches ! Mon préféré !',gd_more:'Merci ! Il en manque encore {n}.',gd_ready:'Les trois trésors ! Promis, c’est promis – je t’installe l’échelle.',gd_after:'Vas-y ! Il t’attend depuis longtemps.',pr_call:'{name} ! Je suis là-haut ! N’aie pas peur du garde.',pr_top:'{name} ! Tu as vraiment réussi. Je t’attendais tellement…',h_ladder:'L’échelle est prête. Touche-la et grimpe !',sub:'Une aventure tranquille au bord de l’étang',name_label:'Qui es-tu ?',name_ph:'Ton prénom',
+title:'Fröschlies',vine_look:'Ces plantes grimpantes ont l’air solides – je peux grimper par là !',h_vine:'Le portail est ouvert. Passe et grimpe le mur par les plantes grimpantes !',gate_closed:'Le portail est fermé. Le garde ne me laisse pas passer.',w_guard:'Le gardien du portail',wall_high:'Le mur est bien trop haut pour sauter.',cr_wrong_inst:'Presque ! Mais un instrument n’était pas le bon. Encore !',gd_hello:'Halte ! Je suis le gardien du portail. Seuls ceux qui m’apportent trois trésors peuvent passer et monter voir {prince}.',gd_how:'Quelque chose de doré, quelque chose qui brille et quelque chose de bon à manger. Touche le trésor dans le sac, puis moi.',gd_flower:'Une fleur dorée ! Je l’offrirai à ma femme ce soir.',gd_crystal:'Un cristal lumineux – parfait pour ma garde de nuit.',gd_cake:'Un gâteau aux mouches ! Mon préféré !',gd_more:'Merci ! Il en manque encore {n}.',gd_ready:'Les trois trésors ! Promis, c’est promis – je t’ouvre le portail.',gd_after:'Vas-y ! Il t’attend depuis longtemps.',pr_call:'{name} ! Je suis là-haut ! N’aie pas peur du garde.',pr_top:'{name} ! Tu as vraiment réussi. Je t’attendais tellement…',sub:'Une aventure tranquille au bord de l’étang',name_label:'Qui es-tu ?',name_ph:'Ton prénom',
 start:'C’est parti !',newgame:'Nouvelle partie',cont:'Continuer ({name})',need_name:'Écris d’abord ton prénom.',
 tap:'touche pour continuer ›',bag_empty:'Ton sac est encore vide.',pick_target:'Où veux-tu l’utiliser ?',use_fail:'Ça ne sert à rien ici.',
 next:'Suite',kiss:'Faire un bisou',
@@ -655,13 +655,28 @@ function judge(){const f=fs(),p=pat(),a=rs.taps;rs.state='wait';
   patB(t('cr_good'),p,p.length);later(listen,1800)}
 
 /* final */
-const GIFTS=['flower','crystal','cake'],GPOS={flower:[352,530],crystal:[384,510],cake:[360,490]};
+const GIFTS=['flower','crystal','cake'],GPOS={flower:[338,612],crystal:[372,598],cake:[356,628]};
 const guard=m=>frog({skin:'#7a9a3a',dark:'#33470f',belly:'#dfe8a0',mood:m,arms:'down',helmet:1,spear:1,stache:1});
-SC.final={bg:'#1b2459',start:()=>fs().top?{x:200,y:262}:{x:200,y:578},
-  walk(p){return fs().top?null:p.y>=488?{x:cl(p.x,30,370),y:cl(p.y,515,615)}:null},
+const GATE=[172,238],VX=112;
+function fenceSvg(open){const [a,b]=GATE,w=b-a-4;let pk='';
+  for(let x=-24;x<424;x+=26){if(x>a-22&&x<b+2)continue;pk+=`<path d="M${x} 548 V506 L${x+9} 494 L${x+18} 506 V548Z" fill="#c9965a" stroke="#6b4421" stroke-width="2.5" stroke-linejoin="round"/>`}
+  const rails=`<path d="M-30 514 H${a-6} M${b+6} 514 H430 M-30 536 H${a-6} M${b+6} 536 H430" stroke="#8a5a2b" stroke-width="6"/>`;
+  const posts=`<rect x="${a-12}" y="484" width="13" height="66" rx="3" fill="#8a5a2b" stroke="#4a2a0c" stroke-width="2.5"/><rect x="${b-1}" y="484" width="13" height="66" rx="3" fill="#8a5a2b" stroke="#4a2a0c" stroke-width="2.5"/><circle cx="${a-5.5}" cy="482" r="5" fill="#ffd166" stroke="#4a2a0c" stroke-width="2"/><circle cx="${b+5.5}" cy="482" r="5" fill="#ffd166" stroke="#4a2a0c" stroke-width="2"/>`;
+  const gate=open?`<path d="M${a+1} 498 L${a+14} 490 V532 L${a+1} 546Z" fill="#a8723a" stroke="#4a2a0c" stroke-width="2.5" stroke-linejoin="round"/><path d="M${b-1} 498 L${b-14} 490 V532 L${b-1} 546Z" fill="#a8723a" stroke="#4a2a0c" stroke-width="2.5" stroke-linejoin="round"/>`
+    :`<rect x="${a+2}" y="498" width="${w}" height="48" fill="#a8723a" stroke="#4a2a0c" stroke-width="2.5"/><path d="M${a+2+w/2} 498 V546 M${a+2} 546 L${a+2+w/2} 498 L${b-2} 546" stroke="#4a2a0c" stroke-width="2.5" fill="none"/><circle cx="${a+2+w/2+7}" cy="524" r="3.5" fill="#ffd166"/>`;
+  return `<g pointer-events="none">${rails}${pk}${posts}${gate}</g>`}
+function guardSvg(f){const g=f.g||{},all=GIFTS.every(x=>g[x]);
+  return `${GIFTS.filter(x=>g[x]).map(x=>iconAt(x,GPOS[x][0],GPOS[x][1]-18,36)).join('')}
+<g data-id="guard" transform="translate(290 600) scale(-.78 .78)"><rect x="-60" y="-210" width="120" height="220" fill="transparent"/>${guard(all?'happy':'think')}</g>`}
+SC.final={bg:'#1b2459',start:()=>{const f=fs();return f.top?{x:200,y:262}:f.in?{x:205,y:516}:{x:95,y:600}},
+  walk(p){const f=fs();if(f.top)return null;
+    if(f.in)return p.y>=480&&p.y<552?{x:cl(p.x,40,370),y:cl(p.y,506,524)}:null;
+    return p.y>=552?{x:cl(p.x,30,370),y:cl(p.y,578,615)}:null},
   enter(){if(fs().kissed)later(endScreen,300)},
-  draw(){const f=fs(),g=f.g||{},k=f.kissing,all=GIFTS.every(x=>g[x]);let bricks='';
+  front(){const f=fs();return f.in?fenceSvg(f.open)+guardSvg(f):''},
+  draw(){const f=fs(),k=f.kissing;let bricks='';
     for(let r=0;r<9;r++){const y=288+r*24;bricks+=`<path d="M-400 ${y} H800" />`;for(let c=-1;c<10;c++){const x=c*48+(r%2?24:0);bricks+=`<path d="M${x} ${y-24} V${y}"/>`}}
+    const leaves=Array.from({length:12},(_,i)=>{const y=488-i*20,x=VX+Math.sin(i*1.3)*9,s=i%2?1:-1;return `<ellipse cx="${(x+s*11).toFixed(0)}" cy="${y}" rx="10" ry="6" fill="${i%3?'#5c9a2c':'#79bd3e'}" stroke="#2f5d12" stroke-width="1.5" transform="rotate(${s*25} ${(x+s*11).toFixed(0)} ${y})"/>`}).join('');
     return `<rect x="-400" y="-600" width="1200" height="900" fill="url(#night)"/>
 <g pointer-events="none">${STARS.map((s,i)=>`<circle cx="${s[0].toFixed(0)}" cy="${s[1].toFixed(0)}" r="${s[2].toFixed(1)}" fill="#fff" class="tw" style="animation-delay:${(i%7)*.3}s"/>`).join('')}</g>
 <circle cx="330" cy="80" r="26" fill="#fff4c2" filter="url(#glow)"/>
@@ -670,36 +685,41 @@ SC.final={bg:'#1b2459',start:()=>fs().top?{x:200,y:262}:{x:200,y:578},
 <g stroke="#7d7266" stroke-width="2" fill="none" pointer-events="none">${bricks}</g>
 ${Array.from({length:12},(_,i)=>`<rect x="${-40+i*44}" y="236" width="26" height="28" fill="#a29789" stroke="#7d7266" stroke-width="2"/>`).join('')}
 <path d="M-400 262 H800" stroke="#6b6157" stroke-width="4"/></g>
-<g pointer-events="none"><path d="M10 262 Q30 320 12 380 Q-4 430 18 494" stroke="#3f7f1d" stroke-width="4" fill="none"/>${[[20,300],[14,350],[8,410],[16,460]].map(p=>`<ellipse cx="${p[0]+8}" cy="${p[1]}" rx="8" ry="5" fill="#5c9a2c"/>`).join('')}
-<path d="M300 494 V420 Q300 392 330 392 Q360 392 360 420 V494Z" fill="#6b4421" stroke="#3d2410" stroke-width="3"/><path d="M330 394 V494" stroke="#3d2410" stroke-width="2"/>
-<g transform="translate(250 360)"><rect x="-4" y="0" width="8" height="24" fill="#3d2410"/><path d="M0 0 Q-10 -12 0 -26 Q10 -12 0 0Z" fill="#ff9f1c" filter="url(#glow)" class="tw"/></g></g>
+<g pointer-events="none"><g transform="translate(300 350)"><rect x="-4" y="0" width="8" height="24" fill="#3d2410"/><path d="M0 0 Q-10 -12 0 -26 Q10 -12 0 0Z" fill="#ff9f1c" filter="url(#glow)" class="tw"/></g>
+<path d="M14 262 Q30 320 12 380 Q-4 430 18 494" stroke="#3f7f1d" stroke-width="4" fill="none"/>${[[20,300],[14,350],[8,410],[16,460]].map(p=>`<ellipse cx="${p[0]+8}" cy="${p[1]}" rx="8" ry="5" fill="#5c9a2c"/>`).join('')}</g>
+<g data-id="vine"><rect x="${VX-34}" y="236" width="68" height="268" fill="transparent"/>
+<path d="M${VX} 500 ${Array.from({length:13},(_,i)=>`L${(VX+Math.sin(i*1.3)*9).toFixed(1)} ${500-i*20}`).join(' ')} L${VX-6} 246 Q${VX-16} 236 ${VX-8} 230" stroke="#2f5d12" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M${VX+4} 470 Q${VX+26} 440 ${VX+8} 410 M${VX-6} 380 Q${VX-28} 350 ${VX-6} 320" stroke="#3f7f1d" stroke-width="3" fill="none"/>${leaves}
+${[[VX+14,430],[VX-12,350],[VX+12,290]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#ff8fb1" stroke="#c2185b" stroke-width="1"/>`).join('')}</g>
 <path d="M-400 490 Q200 478 800 490 V1300 H-400Z" fill="#4f8a3a"/>
-<g pointer-events="none">${[[40,560],[110,610],[230,600],[350,620]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#ff8fb1"/><circle cx="${p[0]+9}" cy="${p[1]+4}" r="4" fill="#ffd166"/>`).join('')}</g>
-${f.ladder?`<g data-id="ladder"><rect x="88" y="240" width="64" height="270" fill="transparent"/><path d="M100 505 V244 M140 505 V244" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>${Array.from({length:11},(_,i)=>`<path d="M100 ${490-i*23} H140" stroke="#b07a43" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>`:''}
+<path d="M-400 556 Q200 548 800 556 V1300 H-400Z" fill="#5a9a42"/>
+<g pointer-events="none">${[[40,590],[110,618],[240,628],[60,630]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#ff8fb1"/><circle cx="${p[0]+9}" cy="${p[1]+4}" r="4" fill="#ffd166"/>`).join('')}</g>
+<rect data-id="gate" x="${GATE[0]-6}" y="480" width="${GATE[1]-GATE[0]+12}" height="72" fill="transparent"/>
+${f.in?'':fenceSvg(f.open)+guardSvg(f)}
 <g data-id="prince" transform="translate(${k?252:262} 262) scale(${k||f.top?-.58:.58} .58)"><rect x="-60" y="-200" width="120" height="210" fill="transparent"/>${prince(f.kissed?'love':k?'kiss':'happy',k?'down':f.top?'hug':'wave')}</g>
-${GIFTS.filter(x=>g[x]).map(x=>iconAt(x,GPOS[x][0],GPOS[x][1]-18,38)).join('')}
-<g data-id="guard" transform="translate(300 512) scale(-.74 .74)"><rect x="-60" y="-210" width="120" height="220" fill="transparent"/>${guard(all?'happy':'think')}</g>
 ${f.top&&!k?`<g data-id="heart" transform="translate(231 128)"><circle r="44" fill="transparent"/><g class="pulse"><path transform="scale(3)" d="${HEART}" fill="#ff4d79" stroke="#a3123f" stroke-width="1"/></g><text y="-30" font-size="16" font-weight="600" text-anchor="middle" fill="#fff" stroke="#a3123f" stroke-width="4">${esc(t('kiss'))}</text></g>`:''}`},
   tap(id){const f=fs(),g=f.g||{};
-    if(id==='wall')return talk([[S.name,t(f.ladder?'h_ladder':'wall_high')]]);
-    if(id==='guard'){if(f.top)return talk([[t('w_guard'),t('gd_after')]]);return approach(300,512,()=>{snd.croak();
+    if(id==='wall')return talk([[S.name,t(f.in?'vine_look':'wall_high')]]);
+    if(id==='guard'){if(f.in)return talk([[t('w_guard'),t('gd_after')]]);return approach(290,600,()=>{snd.croak();
       if(GIFTS.every(x=>g[x]))return talk([[t('w_guard'),t('gd_after')]]);
       if(!f.met){f.met=1;save();return talk([[t('w_guard'),t('gd_hello')],[t('w_guard'),t('gd_how')]])}
       talk([[t('w_guard'),t('gd_how')]])})}
     if(id==='prince'){if(f.top)return kiss();return talk([[S.prince,t('pr_call')]])}
-    if(id==='ladder'){if(!f.top)climb();return}
+    if(id==='gate'){if(f.in)return;if(!f.open)return hopTo(205,600,()=>talk([[S.name,t('gate_closed')]]));return goIn()}
+    if(id==='vine'){if(f.top)return;if(!f.open)return talk([[S.name,t('gate_closed')]]);return goIn(climb)}
     if(id==='heart')return kiss()},
-  use(it,id){const f=fs();if(id!=='guard'||!GIFTS.includes(it)||f.top)return false;
-    approach(300,512,()=>{f.g=f.g||{};f.g[it]=1;f.met=1;take(it);save();floatIcon(it,300,400);snd.pick();redraw();
+  use(it,id){const f=fs();if(id!=='guard'||!GIFTS.includes(it)||f.in)return false;
+    approach(290,600,()=>{f.g=f.g||{};f.g[it]=1;f.met=1;take(it);save();floatIcon(it,290,470);snd.pick();redraw();
       const left=GIFTS.filter(x=>!f.g[x]).length,lines=[[t('w_guard'),t('gd_'+it)]];
-      if(left)lines.push([t('w_guard'),t('gd_more',{n:left})]);
-      else lines.push([t('w_guard'),t('gd_ready')]);
-      talk(lines,()=>{if(!left&&!f.ladder){f.ladder=1;save();snd.win();redraw()}})});return true},
-  hint(){const f=fs(),g=f.g||{};return !GIFTS.every(x=>g[x])?'h_final':!f.top?'h_ladder':'h_kiss'}};
-function climb(){const f=fs();busy=true;hopTo(120,515,()=>{busy=true;F.flip=1;const t0=performance.now(),dur=2800,y0=515,y1=262;let last=-1;
-  const step=now=>{const k=Math.min(1,(now-t0)/dur),y=y0+(y1-y0)*k,r=Math.floor(k*11);if(r!==last){last=r;snd.click()}
-    F.x=120+Math.sin(k*Math.PI*11)*4;F.by=y;F.y=y;place();
-    if(k<1)requestAnimationFrame(step);else{F.x=120;f.top=1;save();busy=false;hopTo(200,262,()=>{face(262);redraw();snd.croak();talk([[S.prince,t('pr_top')]])})}};
+      lines.push([t('w_guard'),t(left?'gd_more':'gd_ready',{n:left})]);
+      talk(lines,()=>{if(!left&&!f.open){f.open=1;save();snd.win();redraw()}})});return true},
+  hint(){const f=fs(),g=f.g||{};return !GIFTS.every(x=>g[x])?'h_final':!f.top?'h_vine':'h_kiss'}};
+function goIn(cb){const f=fs();if(f.in)return cb&&cb();busy=true;
+  path([[205,600],[205,556]],()=>{f.in=1;save();redraw();hopTo(205,516,()=>{cb&&cb()})})}
+function climb(){const f=fs();busy=true;hopTo(VX+6,506,()=>{busy=true;F.flip=1;const t0=performance.now(),dur=3200,y0=506,y1=262;let last=-1;
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),y=y0+(y1-y0)*k,r=Math.floor(k*12);if(r!==last){last=r;snd.click()}
+    F.x=VX+Math.sin((y0-y)/20*1.3)*9;F.by=y;F.y=y;F.sx=1+.05*Math.sin(k*Math.PI*24);place();
+    if(k<1)requestAnimationFrame(step);else{F.sx=1;f.top=1;save();busy=false;hopTo(200,262,()=>{face(262);redraw();snd.croak();talk([[S.prince,t('pr_top')]])})}};
   requestAnimationFrame(step)})}
 function kiss(){const f=fs();busy=true;
   hopTo(206,262,()=>{busy=true;f.kissing=1;redraw();F.flip=1;mood('kiss');snd.kiss();hearts(230,170,8);
@@ -711,7 +731,7 @@ function endScreen(){$('eHero').innerHTML=`<g transform="translate(-48 0)">${flo
   $('eT').textContent=`${S.name} & ${S.prince}`;$('eTxt').textContent=t('end_txt');$('bAgain').textContent=t('again');$('endScr').hidden=false}
 
 /* ---------- scene control ---------- */
-function redraw(){const sc=SC[S.scene];if(sc&&sc.draw)world.innerHTML=sc.draw()}
+function redraw(){const sc=SC[S.scene];if(sc&&sc.draw)world.innerHTML=sc.draw();$('front').innerHTML=sc&&sc.front?sc.front():''}
 function go(k){clearT();banner('');sel=null;S.scene=k;save();const sc=SC[k];
   document.querySelector('main').style.background=sc.bg||'#9fd25e';$('stitle').textContent=t('s_'+k);
   F.hide=!!sc.noFrog;const st=typeof sc.start==='function'?sc.start():sc.start;if(st)setPos(st.x,st.y);F.flip=1;F.mood='happy';
