@@ -551,7 +551,7 @@ SC.cave={bg:'#241a3a',start:{x:200,y:578},
 <path d="M-4 -16 Q0 -13 4 -16" stroke="#fff" stroke-width="1.5" fill="none"/><path d="M-4 -34 Q-12 -50 -20 -50 M4 -34 Q12 -50 20 -50" stroke="#120c22" stroke-width="2" fill="none"/>
 <path d="M-8 -33 L-10 -43 L-4 -38 L0 -46 L4 -38 L10 -43 L8 -33Z" fill="#f5c518" stroke="#a87c00" stroke-width="1.5"/></g></g>
 ${ST.map((p,i)=>`<g class="st" id="st${i}" data-id="st${i}" transform="translate(${p[0]} ${p[1]})"><circle r="36" cy="-14" fill="transparent"/><ellipse cy="4" rx="34" ry="12" fill="#4a3d6b" stroke="#1b1230" stroke-width="3"/><path class="c" d="M-20 0 L-12 -34 L0 -46 L12 -34 L20 0Z" fill="${STC[i]}" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></g>`).join('')}
-${f.won&&!f.crystal?`<g data-id="crystal" transform="translate(200 478)"><circle r="40" fill="transparent"/><g class="pulse" filter="url(#glow)">${iconAt('crystal',0,0,58)}</g></g>`:''}
+${f.won&&!f.crystal?`<g data-id="crystal" transform="translate(${f.cp||110} 482)"><circle r="40" fill="transparent"/><g class="pulse" filter="url(#glow)">${iconAt('crystal',0,0,58)}</g></g>`:''}
 ${f.crystal?exitSign(340,600):''}`},
   tap(id){const f=fs();
     if(id==='queen'){if(f.won)return talk([[t('w_queen'),t('ff_bye')]]);
@@ -562,11 +562,11 @@ ${f.crystal?exitSign(340,600):''}`},
       if(cv.state!=='input')return;
       if(cv.seq[cv.idx]===i){cv.idx++;if(cv.idx<cv.seq.length)return;
         cv.state='wait';f.round=(f.round||0)+1;save();
-        if(f.round>=3){f.won=1;save();banner('');later(()=>{snd.win();mood('big',1600);redraw();talk([[t('w_queen'),t('ff_win')]])},500)}
+        if(f.round>=3){f.won=1;f.cp=F.x<200?300:100;save();banner('');later(()=>{snd.win();mood('big',1600);redraw();talk([[t('w_queen'),t('ff_win')]])},500)}
         else{banner(t('ff_round'));snd.pick();later(newRound,1400)}}
       else{cv.state='wait';later(()=>{snd.wrong();mood('sad',1500);banner(t('ff_wrong'))},250);later(playSeq,1900)}
       return}
-    if(id==='crystal')return approach(200,478,()=>{f.crystal=1;save();give('crystal');floatIcon('crystal',200,440);mood('big',1500);redraw();talk([[S.name,t('crystal_got')]])});
+    if(id==='crystal')return approach(f.cp||110,482,()=>{f.crystal=1;save();give('crystal');floatIcon('crystal',f.cp||110,440);mood('big',1500);redraw();talk([[S.name,t('crystal_got')]])});
     if(id==='exit')return approach(340,600,()=>complete('cave'))},
   hint(){const f=fs();return !f.won?'h_cave':!f.crystal?'h_collect':'h_exit'}};
 function hopIn(){if(busy)return;F.sy=1.1;F.sx=.92;place();setTimeout(()=>{F.sx=F.sy=1;place()},140)}
@@ -602,7 +602,7 @@ SC.stage={bg:'#2a1840',start:{x:205,y:590},
 <path d="M4 0 Q-2 -42 8 -80 H34 Q44 -42 38 0Z" fill="#a8652a" stroke="#5b3310" stroke-width="3"/><path d="M2 -26 H40 M6 -58 H38" stroke="#ffd166" stroke-width="3"/><ellipse cx="21" cy="-80" rx="13" ry="4.5" fill="#f6ead0" stroke="#5b3310" stroke-width="2.5"/></g></g>
 <g data-id="bell" transform="translate(300 552)">${hit(110,130,8)}<ellipse rx="40" ry="7" fill="#000" opacity=".2"/><path d="M0 0 V-100 M0 0 L-22 4 M0 0 L22 4" stroke="#3d3f4a" stroke-width="5" stroke-linecap="round"/><g id="iv1">
 <path d="M-2 -110 H18 Q26 -110 26 -104" stroke="#3d3f4a" stroke-width="4" fill="none"/><path d="M8 -104 H32 L46 -52 H-6Z" fill="#d9b44a" stroke="#6b5414" stroke-width="3" stroke-linejoin="round"/><ellipse cx="20" cy="-52" rx="26" ry="6" fill="#5a4512" stroke="#6b5414" stroke-width="2"/><path d="M14 -96 L8 -60" stroke="#fff3b0" stroke-width="3" stroke-linecap="round"/></g></g>
-${f.won&&!f.cake?`<g data-id="cake" transform="translate(205 500)"><circle r="40" fill="transparent"/><g class="pulse">${iconAt('cake',0,-8,60)}</g></g>`:''}
+${f.won&&!f.cake?`<g data-id="cake" transform="translate(${f.kp||320} 604)"><circle r="40" fill="transparent"/><g class="pulse">${iconAt('cake',0,-8,60)}</g></g>`:''}
 ${f.cake?exitSign(360,622):''}`},
   tap(id){const f=fs();
     if(id==='band')return talk([[S.name,t('band')]]);
@@ -612,7 +612,7 @@ ${f.cake?exitSign(360,622):''}`},
     if(id==='conga'||id==='bell'){const i=id==='bell'?1:0;inst(i);if(rs.state!=='play')return dance();
       const p=RP[f.round||0];rs.taps.push({t:performance.now(),i});dance();patB(t('cr_your'),p,rs.taps.length);clearTimeout(rs.et);
       rs.et=later(judge,rs.taps.length>=p.length?450:2200);return}
-    if(id==='cake')return approach(205,500,()=>{f.cake=1;save();give('cake');floatIcon('cake',205,460);mood('big',1500);redraw();talk([[S.name,t('cake_got')]])});
+    if(id==='cake')return approach(f.kp||320,604,()=>{f.cake=1;save();give('cake');floatIcon('cake',f.kp||320,560);mood('big',1500);redraw();talk([[S.name,t('cake_got')]])});
     if(id==='exit')return approach(360,622,()=>complete('stage'))},
   hint(){const f=fs();return !f.won?'h_stage':!f.cake?'h_collect':'h_exit'}};
 function inst(i){snd[i?'bell':'conga']();const v=$('iv'+i);if(v)try{v.animate([{transform:'scale(1,1)'},{transform:i?'rotate(8deg)':'scale(1.06,.92)'},{transform:'scale(1,1)'}],{duration:200})}catch(e){}
@@ -633,7 +633,7 @@ function judge(){const f=fs(),p=RP[f.round||0],a=rs.taps;rs.state='wait';
   const ok=k>.55&&k<1.7&&d.every((x,i)=>Math.abs(x/k-e[i])<=Math.max(.32*e[i],115));
   if(!ok)return retry(t('cr_wrong_timing'));
   f.round=(f.round||0)+1;save();snd.pick();mood('big',1400);
-  if(f.round>=RP.length){f.won=1;save();banner('');later(()=>{snd.win();redraw();talk([[t('w_cricket'),t('cr_win')]])},600);return}
+  if(f.round>=RP.length){f.won=1;f.kp=F.x<200?320:90;save();banner('');later(()=>{snd.win();redraw();talk([[t('w_cricket'),t('cr_win')]])},600);return}
   patB(t('cr_good'),p,p.length);later(listen,1800)}
 
 /* final */
