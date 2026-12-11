@@ -776,10 +776,9 @@ $('bGo').onclick=()=>{const n=$('nm').value.trim();if(!n){$('sErr').textContent=
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('bGo').click()});
 $('nm').addEventListener('input',()=>{$('sErr').textContent=''});
 $('bCont').onclick=()=>{$('startScr').hidden=true;AC();go(S.scene)};
-$('bAgain').onclick=()=>begin(S.name);
+$('bAgain').onclick=()=>{S=Object.assign(fresh(),{lang:S.lang,mute:S.mute});save();$('nm').value='';$('endScr').hidden=true;$('startScr').hidden=false;applyLang()};
 $('sHero').innerHTML=`<g transform="translate(-72 0)">${flora('big')}</g><g transform="translate(78 0) scale(-.92 .92)">${prince('happy','hug')}</g>
 <g class="pulse"><path transform="translate(4 -150) scale(2.2)" d="${HEART}" fill="#ff4d79" stroke="#a3123f" stroke-width="1"/></g>`;
-if(S.name)$('nm').value=S.name;
 applyLang();renderInv();
 }
 </script>
