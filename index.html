@@ -105,9 +105,9 @@ input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;borde
   <p id="sSub"></p>
   <svg class="hero" id="sHero" viewBox="-170 -200 340 215"></svg>
   <div class="lang"><button data-l="gsw">Schwiizerdütsch</button><button data-l="fr">Français</button></div>
-  <label for="nm" id="sName"></label>
-  <input id="nm" maxlength="16" autocomplete="off" enterkeyhint="go">
-  <button class="big" id="bGo"></button>
+  <label for="nm" id="sName">Wer bisch du? · Qui es-tu ?</label>
+  <input id="nm" maxlength="16" autocomplete="off" enterkeyhint="go" placeholder="Name · Prénom">
+  <button class="big" id="bGo">Los gahts! · C’est parti !</button>
   <button class="ghost" id="bCont" hidden></button>
   <p id="sErr"></p>
 </div>
@@ -123,6 +123,7 @@ input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;borde
 <div id="toast"></div>
 
 <script>
+window.addEventListener('error',e=>{const x=document.getElementById('sErr');if(x)x.textContent='Fehler / erreur: '+(e.message||e)+' ('+(e.lineno||'')+')'});
 {
 const $=id=>document.getElementById(id);
 const NS='http://www.w3.org/2000/svg';
@@ -133,7 +134,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- texts ---------- */
 const T={gsw:{
-title:'Fröschlies',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wie heissisch du?',name_ph:'Dini Name',
+title:'Fröschlies',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wer bisch du?',name_ph:'Dini Name',
 start:'Los gahts!',newgame:'Neu afange',cont:'Wiiterspiele als {name}',need_name:'Gib zersch dini Name ii.',
 tap:'tippe zum wiiter ›',bag_empty:'Dis Säckli isch no leer.',pick_target:'Wo wotsch es bruuche?',use_fail:'Das bringt da nüt.',
 next:'Wiiter',kiss:'Es Müntschi gä',
@@ -176,7 +177,7 @@ h_cave:'Tipp d Königin aa. Säg d Reihefolg lislig vor dich hii.',h_stage:'Tipp
 h_collect:'Tipp uf s Gschänkli zum s iipacke.',h_exit:'Tipp uf s gääle Schild zum wiitergah.',
 h_final:'Gib em {prince} d Gschänkli: zersch s Gschänkli tippe, denn ihn.',h_kiss:'Du weisch, was z tue isch… tipp ufs Härz.',h_map:'Tipp uf dä Ort, wo blinkt.'
 },fr:{
-title:'Fröschlies',sub:'Une aventure tranquille au bord de l’étang',name_label:'Comment tu t’appelles ?',name_ph:'Ton prénom',
+title:'Fröschlies',sub:'Une aventure tranquille au bord de l’étang',name_label:'Qui es-tu ?',name_ph:'Ton prénom',
 start:'C’est parti !',newgame:'Nouvelle partie',cont:'Continuer ({name})',need_name:'Écris d’abord ton prénom.',
 tap:'touche pour continuer ›',bag_empty:'Ton sac est encore vide.',pick_target:'Où veux-tu l’utiliser ?',use_fail:'Ça ne sert à rien ici.',
 next:'Suite',kiss:'Faire un bisou',
@@ -227,7 +228,7 @@ const fresh=()=>({name:'',lang:'gsw',prince:rnd(PRINCES),scene:'start',done:{},i
 let S=fresh();
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(fresh(),r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const t=(k,v={})=>{let s=(T[S.lang]||T.gsw)[k];if(s==null)s=T.gsw[k]??k;if(Array.isArray(s))s=rnd(s);
+const t=(k,v={})=>{let s=(T[S.lang]||T.gsw)[k];if(s==null)s=T.gsw[k]!=null?T.gsw[k]:k;if(Array.isArray(s))s=rnd(s);
   return s.replace(/\{(\w+)\}/g,(_,x)=>x in v?v[x]:x==='name'?S.name:x==='prince'?S.prince:'')};
 const fs=()=>S.f[S.scene]||(S.f[S.scene]={});
 const TM=[];const later=(fn,ms)=>{const id=setTimeout(fn,ms);TM.push(id);return id};
