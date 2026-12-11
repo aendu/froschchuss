@@ -416,9 +416,19 @@ const MAPI=[`<ellipse rx="19" ry="8" cy="4" fill="#5aa62a" stroke="#2f5d12" stro
 `<path d="M-20 14 Q-20 -18 0 -18 Q20 -18 20 14Z" fill="#4a3d6b" stroke="#1b1230" stroke-width="2"/><path d="M-9 14 Q-9 -4 0 -4 Q9 -4 9 14Z" fill="#1b1230"/><circle cx="0" cy="5" r="3.5" fill="#fff36b"/>`,
 `<path d="M-6 10 V-14 L12 -18 V6" stroke="#2e1d08" stroke-width="3" fill="none"/><ellipse cx="-10" cy="10" rx="6" ry="4.5" fill="#2e1d08"/><ellipse cx="8" cy="6" rx="6" ry="4.5" fill="#2e1d08"/>`,
 `<path d="M-16 10 L-18 -10 L-8 -2 L0 -16 L8 -2 L18 -10 L16 10Z" fill="#f5c518" stroke="#a87c00" stroke-width="2.5" stroke-linejoin="round"/>`];
+const mapPos=i=>{const n=MAPN[i];return [n.x+(n.x>200?-44:44),n.y+22]};
+function hopMap(i,cb){const el=$('mapfrog'),a=mapPos(Math.max(0,i-1)),b=mapPos(i);if(!el||i===0)return cb();
+  busy=true;const hops=Math.max(3,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/55)),flip=b[0]<a[0]?-1:1;let h=0;
+  const at=k=>[a[0]+(b[0]-a[0])*k/hops,a[1]+(b[1]-a[1])*k/hops];
+  const one=()=>{const s0=at(h),e=at(h+1),t0=performance.now();snd.jump();
+    const step=now=>{const k=Math.min(1,(now-t0)/420),x=s0[0]+(e[0]-s0[0])*k,y=s0[1]+(e[1]-s0[1])*k-24*Math.sin(Math.PI*k);
+      el.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${.33*flip} .33)`);
+      if(k<1)requestAnimationFrame(step);else if(++h<hops)setTimeout(one,110);else setTimeout(()=>{busy=false;cb()},350)};
+    requestAnimationFrame(step)};
+  one()}
 const nextIdx=()=>{const i=ORDER.findIndex(k=>!S.done[k]);return i<0?4:i};
 SC.map={noFrog:true,
-  draw(){const nx=nextIdx(),last=Math.max(0,nx-1),fp=MAPN[last];
+  draw(){const nx=nextIdx(),last=Math.max(0,nx-1);
     return `<rect x="-400" y="-600" width="1200" height="1800" fill="#a6d66a"/>
 <path d="M-400 400 Q60 360 200 420 T800 380" stroke="#6cc3e6" stroke-width="26" fill="none" stroke-linecap="round"/>
 <g fill="#5c9a2c" stroke="#2f5d12" stroke-width="2">${[[30,180],[360,560],[350,120],[40,440],[230,600],[250,330],[370,380]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="16"/><circle cx="${p[0]+14}" cy="${p[1]+6}" r="12"/>`).join('')}</g>
@@ -427,8 +437,8 @@ ${MAPN.map((n,i)=>{const done=S.done[ORDER[i]],c=i===nx;return `<g data-id="n${i
 ${c?'<circle r="40" fill="#fff8" class="pulse"/>':''}<circle r="31" fill="${done?'#ffe27a':c?'#fff':'#dfe8d4'}" stroke="#2f5d12" stroke-width="4"/>
 <g opacity="${done||c?1:.45}">${MAPI[i]}</g>${done?`<g transform="translate(22 -22)"><circle r="11" fill="#3f7f1d" stroke="#fff" stroke-width="2"/><path d="M-5 0 L-1 4 L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`:''}
 <text y="52" font-size="15" font-weight="600" text-anchor="middle" fill="#1f2d12" stroke="#ffffffcc" stroke-width="4">${esc(t('s_'+ORDER[i]))}</text></g>`}).join('')}
-<g transform="translate(${fp.x+(fp.x>200?-44:44)} ${fp.y+22}) scale(.33)">${flora('happy')}</g>`},
-  tap(id){const i=+id.slice(1),nx=nextIdx();if(i===nx){snd.click();go(ORDER[i])}else toast(t(S.done[ORDER[i]]?'map_done':'map_locked'))},
+<g id="mapfrog" pointer-events="none" transform="translate(${mapPos(last).join(' ')}) scale(.33)">${flora('happy')}</g>`},
+  tap(id){const i=+id.slice(1),nx=nextIdx();if(i===nx){snd.click();hopMap(i,()=>go(ORDER[i]))}else toast(t(S.done[ORDER[i]]?'map_done':'map_locked'))},
   hint:()=>'h_map'};
 
 /* pond */
