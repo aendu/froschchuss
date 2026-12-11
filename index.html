@@ -420,11 +420,15 @@ const mapPos=i=>{const n=MAPN[i];return [n.x+(n.x>200?-44:44),n.y+22]};
 function hopMap(i,cb){const el=$('mapfrog'),a=mapPos(Math.max(0,i-1)),b=mapPos(i);if(!el||i===0)return cb();
   busy=true;const hops=Math.max(3,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/55)),flip=b[0]<a[0]?-1:1;let h=0;
   const at=k=>[a[0]+(b[0]-a[0])*k/hops,a[1]+(b[1]-a[1])*k/hops];
-  const one=()=>{const s0=at(h),e=at(h+1),t0=performance.now();snd.jump();
-    const step=now=>{const k=Math.min(1,(now-t0)/420),x=s0[0]+(e[0]-s0[0])*k,y=s0[1]+(e[1]-s0[1])*k-24*Math.sin(Math.PI*k);
-      el.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${.33*flip} .33)`);
-      if(k<1)requestAnimationFrame(step);else if(++h<hops)setTimeout(one,110);else setTimeout(()=>{busy=false;cb()},350)};
-    requestAnimationFrame(step)};
+  const put=(x,y,sx,sy)=>el.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(.33*flip*sx).toFixed(3)} ${(.33*sy).toFixed(3)})`);
+  const one=()=>{const s0=at(h),e=at(h+1);put(s0[0],s0[1],1.12,.86);
+    setTimeout(()=>{const t0=performance.now();snd.jump();el.innerHTML=flora('big','wave');
+      const step=now=>{const k=Math.min(1,(now-t0)/420),a=Math.sin(Math.PI*k),x=s0[0]+(e[0]-s0[0])*k,y=s0[1]+(e[1]-s0[1])*k-26*a;
+        put(x,y,1-.1*a,1+.16*a);
+        if(k<1)return requestAnimationFrame(step);
+        el.innerHTML=flora('happy');put(e[0],e[1],1.14,.84);
+        setTimeout(()=>{put(e[0],e[1],1,1);if(++h<hops)setTimeout(one,90);else setTimeout(()=>{busy=false;cb()},300)},110)};
+      requestAnimationFrame(step)},90)};
   one()}
 const nextIdx=()=>{const i=ORDER.findIndex(k=>!S.done[k]);return i<0?4:i};
 SC.map={noFrog:true,
