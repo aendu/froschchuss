@@ -1,4 +1,4 @@
-# Dä Froschchuss
+# Fröschlies
 
 A slow, cosy point-and-click frog adventure for phones (Swiss German / French).
 

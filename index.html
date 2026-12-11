@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Dä Froschchuss</title>
+<title>Fröschlies</title>
 <meta name="claude:search" content="A slow, cosy point-and-click adventure game for phones about a little frog who hops through a pond, a mushroom forest, a firefly cave and a cricket stage to collect three gifts and kiss a frog prince with a crown. Tap to hop, solve riddles, a light-memory puzzle and a drum rhythm game. Hand-drawn comic frogs, Swiss German and French.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +101,7 @@ input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;borde
 <div id="dlg" hidden><div class="panel"><span id="dWho"></span><p id="dTxt"></p><div id="dOpts"></div><small id="dMore"></small></div></div>
 
 <div id="startScr" class="full">
-  <div class="ribbon" id="sTitle">Dä Froschchuss</div>
+  <div class="ribbon" id="sTitle">Fröschlies</div>
   <p id="sSub"></p>
   <svg class="hero" id="sHero" viewBox="-170 -200 340 215"></svg>
   <div class="lang"><button data-l="gsw">Schwiizerdütsch</button><button data-l="fr">Français</button></div>
@@ -133,7 +133,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- texts ---------- */
 const T={gsw:{
-title:'Dä Froschchuss',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wie heissisch du?',name_ph:'Dini Name',
+title:'Fröschlies',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wie heissisch du?',name_ph:'Dini Name',
 start:'Los gahts!',newgame:'Neu afange',cont:'Wiiterspiele als {name}',need_name:'Gib zersch dini Name ii.',
 tap:'tippe zum wiiter ›',bag_empty:'Dis Säckli isch no leer.',pick_target:'Wo wotsch es bruuche?',use_fail:'Das bringt da nüt.',
 next:'Wiiter',kiss:'Es Müntschi gä',
@@ -176,7 +176,7 @@ h_cave:'Tipp d Königin aa. Säg d Reihefolg lislig vor dich hii.',h_stage:'Tipp
 h_collect:'Tipp uf s Gschänkli zum s iipacke.',h_exit:'Tipp uf s gääle Schild zum wiitergah.',
 h_final:'Gib em {prince} d Gschänkli: zersch s Gschänkli tippe, denn ihn.',h_kiss:'Du weisch, was z tue isch… tipp ufs Härz.',h_map:'Tipp uf dä Ort, wo blinkt.'
 },fr:{
-title:'Le bisou de la grenouille',sub:'Une aventure tranquille au bord de l’étang',name_label:'Comment tu t’appelles ?',name_ph:'Ton prénom',
+title:'Fröschlies',sub:'Une aventure tranquille au bord de l’étang',name_label:'Comment tu t’appelles ?',name_ph:'Ton prénom',
 start:'C’est parti !',newgame:'Nouvelle partie',cont:'Continuer ({name})',need_name:'Écris d’abord ton prénom.',
 tap:'touche pour continuer ›',bag_empty:'Ton sac est encore vide.',pick_target:'Où veux-tu l’utiliser ?',use_fail:'Ça ne sert à rien ici.',
 next:'Suite',kiss:'Faire un bisou',
