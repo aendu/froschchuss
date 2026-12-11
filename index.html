@@ -417,26 +417,37 @@ const MAPI=[`<ellipse rx="19" ry="8" cy="4" fill="#5aa62a" stroke="#2f5d12" stro
 `<path d="M-6 10 V-14 L12 -18 V6" stroke="#2e1d08" stroke-width="3" fill="none"/><ellipse cx="-10" cy="10" rx="6" ry="4.5" fill="#2e1d08"/><ellipse cx="8" cy="6" rx="6" ry="4.5" fill="#2e1d08"/>`,
 `<path d="M-16 10 L-18 -10 L-8 -2 L0 -16 L8 -2 L18 -10 L16 10Z" fill="#f5c518" stroke="#a87c00" stroke-width="2.5" stroke-linejoin="round"/>`];
 const mapPos=i=>{const n=MAPN[i];return [n.x+(n.x>200?-44:44),n.y+22]};
-function hopMap(i,cb){const el=$('mapfrog'),a=mapPos(Math.max(0,i-1)),b=mapPos(i);if(!el||i===0)return cb();
-  busy=true;const hops=Math.max(3,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/55)),flip=b[0]<a[0]?-1:1;let h=0;
-  const at=k=>[a[0]+(b[0]-a[0])*k/hops,a[1]+(b[1]-a[1])*k/hops];
+const SEG=['M95 540 C125 630 375 615 300 455','M300 455 C352 392 282 328 212 334 C152 340 140 382 100 350',
+  'M100 350 C38 290 140 248 190 268 C240 288 250 228 300 245','M300 245 C382 202 332 162 266 174 C190 188 128 160 195 115'];
+function hopMap(i,cb){const el=$('mapfrog'),seg=$('seg'+(i-1));if(!el||!seg||i===0)return cb();
+  busy=true;const L=seg.getTotalLength(),n=Math.max(4,Math.round((L-76)/46)),pts=[];
+  for(let k=0;k<=n;k++){const q=seg.getPointAtLength(38+(L-76)*k/n);pts.push([q.x,q.y])}
+  pts.push(mapPos(i));let h=0,cur=mapPos(i-1),flip=1;
   const put=(x,y,sx,sy)=>el.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(.33*flip*sx).toFixed(3)} ${(.33*sy).toFixed(3)})`);
-  const one=()=>{const s0=at(h),e=at(h+1);put(s0[0],s0[1],1.12,.86);
-    setTimeout(()=>{const t0=performance.now();snd.jump();el.innerHTML=flora('big','wave');
-      const step=now=>{const k=Math.min(1,(now-t0)/420),a=Math.sin(Math.PI*k),x=s0[0]+(e[0]-s0[0])*k,y=s0[1]+(e[1]-s0[1])*k-26*a;
-        put(x,y,1-.1*a,1+.16*a);
+  const one=()=>{const s0=cur,e=pts[h];if(Math.abs(e[0]-s0[0])>3)flip=e[0]<s0[0]?-1:1;put(s0[0],s0[1],1.12,.86);
+    setTimeout(()=>{const t0=performance.now(),d=Math.hypot(e[0]-s0[0],e[1]-s0[1]),ht=14+d*.25;snd.jump();el.innerHTML=flora('big','wave');
+      const step=now=>{const k=Math.min(1,(now-t0)/380),a=Math.sin(Math.PI*k);put(s0[0]+(e[0]-s0[0])*k,s0[1]+(e[1]-s0[1])*k-ht*a,1-.1*a,1+.16*a);
         if(k<1)return requestAnimationFrame(step);
-        el.innerHTML=flora('happy');put(e[0],e[1],1.14,.84);
-        setTimeout(()=>{put(e[0],e[1],1,1);if(++h<hops)setTimeout(one,90);else setTimeout(()=>{busy=false;cb()},300)},110)};
-      requestAnimationFrame(step)},90)};
+        el.innerHTML=flora('happy');put(e[0],e[1],1.14,.84);cur=e;
+        setTimeout(()=>{put(e[0],e[1],1,1);if(++h<pts.length)setTimeout(one,60);else setTimeout(()=>{busy=false;cb()},300)},100)};
+      requestAnimationFrame(step)},80)};
   one()}
 const nextIdx=()=>{const i=ORDER.findIndex(k=>!S.done[k]);return i<0?4:i};
 SC.map={noFrog:true,
   draw(){const nx=nextIdx(),last=Math.max(0,nx-1);
+    const tree=(x,y,r=1)=>`<g transform="translate(${x} ${y}) scale(${r})"><rect x="-3" y="-4" width="6" height="12" fill="#7a5426"/><circle cy="-14" r="14" fill="#5c9a2c" stroke="#2f5d12" stroke-width="2"/><circle cx="-8" cy="-8" r="9" fill="#6aae34" stroke="#2f5d12" stroke-width="2"/><circle cx="8" cy="-8" r="9" fill="#4f8f26" stroke="#2f5d12" stroke-width="2"/></g>`;
     return `<rect x="-400" y="-600" width="1200" height="1800" fill="#a6d66a"/>
-<path d="M-400 400 Q60 360 200 420 T800 380" stroke="#6cc3e6" stroke-width="26" fill="none" stroke-linecap="round"/>
-<g fill="#5c9a2c" stroke="#2f5d12" stroke-width="2">${[[30,180],[360,560],[350,120],[40,440],[230,600],[250,330],[370,380]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="16"/><circle cx="${p[0]+14}" cy="${p[1]+6}" r="12"/>`).join('')}</g>
-<path d="M${MAPN.map(n=>n.x+' '+n.y).join(' L')}" fill="none" stroke="#7a5a2e" stroke-width="6" stroke-dasharray="1 14" stroke-linecap="round"/>
+<g pointer-events="none">
+<path d="M40 225 Q120 170 195 72 Q270 165 352 225Z" fill="#b9d98f" stroke="#7fae55" stroke-width="3"/><path d="M195 72 Q215 110 205 150 M150 160 Q170 180 160 210" stroke="#7fae55" stroke-width="2" fill="none"/>
+<ellipse cx="205" cy="432" rx="60" ry="40" fill="#8cc65a" stroke="#5c9a2c" stroke-width="3"/><ellipse cx="190" cy="418" rx="26" ry="12" fill="#a3d672"/><g fill="#a9a9a9" stroke="#666" stroke-width="1.5"><ellipse cx="230" cy="448" rx="7" ry="4"/><ellipse cx="176" cy="452" rx="5" ry="3"/></g>
+<ellipse cx="205" cy="522" rx="74" ry="38" fill="#e9d9a6"/><ellipse cx="205" cy="522" rx="64" ry="30" fill="#6cc3e6" stroke="#3f8fb3" stroke-width="2"/>
+<path d="M170 515 q8 -5 16 0 t16 0 M210 532 q8 -5 16 0 t16 0" stroke="#e6f7ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="236" cy="510" rx="10" ry="4" fill="#4f9a2c"/><circle cx="238" cy="508" r="3" fill="#ff8fb1"/>
+<g stroke="#3f6f1a" stroke-width="2.5" stroke-linecap="round"><path d="M146 528 V508 M152 530 V512"/></g><g fill="#8a5a2b"><rect x="143" y="502" width="6" height="10" rx="3"/><rect x="149" y="506" width="6" height="10" rx="3"/></g>
+${[[28,478],[372,348],[22,248],[378,118],[30,630],[158,212,.8],[348,640,.9],[60,420,.8]].map(p=>tree(p[0],p[1],p[2]||1)).join('')}
+${SEG.map((d,i)=>`<path id="seg${i}" d="${d}" stroke="#e9d9a6" stroke-width="15" fill="none" stroke-linecap="round"/>`).join('')}
+${SEG.map(d=>`<path d="${d}" stroke="#a07a46" stroke-width="4" fill="none" stroke-dasharray="2 12" stroke-linecap="round"/>`).join('')}
+</g>
 ${MAPN.map((n,i)=>{const done=S.done[ORDER[i]],c=i===nx;return `<g data-id="n${i}" transform="translate(${n.x} ${n.y})"><circle r="46" fill="transparent"/>
 ${c?'<circle r="40" fill="#fff8" class="pulse"/>':''}<circle r="31" fill="${done?'#ffe27a':c?'#fff':'#dfe8d4'}" stroke="#2f5d12" stroke-width="4"/>
 <g opacity="${done||c?1:.45}">${MAPI[i]}</g>${done?`<g transform="translate(22 -22)"><circle r="11" fill="#3f7f1d" stroke="#fff" stroke-width="2"/><path d="M-5 0 L-1 4 L6 -4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></g>`:''}
