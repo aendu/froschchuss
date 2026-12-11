@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Fröschlies</title>
-<meta name="claude:search" content="A slow, cosy point-and-click adventure game for phones about a little frog who hops through a pond, a mushroom forest, a firefly cave and a cricket stage to collect three gifts and kiss a frog prince with a crown. Tap to hop, solve riddles, a light-memory puzzle and a drum rhythm game. Hand-drawn comic frogs, Swiss German and French.">
+<meta name="claude:search" content="A slow, cosy point-and-click adventure game for phones about a little frog who hops through a pond, a mushroom forest, a firefly cave and a cricket dance floor to collect three treasures for a guard frog, then climbs a castle wall to kiss a frog prince with a crown. Tap to hop, solve riddles, a light-memory puzzle and a conga-and-cowbell rhythm dance game. Hand-drawn comic frogs, Swiss German and French.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,9 +29,12 @@ main{flex:1;position:relative;overflow:hidden;background:#9fd25e}
 .slot b{position:absolute;right:-6px;top:-7px;background:var(--pink);color:#fff;border-radius:11px;font-size:14px;padding:0 7px;line-height:22px}
 .empty{color:#ffffffbb;font-size:15px;padding-left:4px}
 #banner{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:none;background:#fffdf2ee;border:3px solid var(--gd);border-radius:18px;padding:6px 16px;font-weight:600;font-size:17px;text-align:center;pointer-events:none;max-width:92%}
-.dots{display:flex;justify-content:center;align-items:center;margin-top:6px}
-.dots i{width:16px;height:16px;border-radius:50%;background:#efe3c4;border:2px solid #7a5a2e;flex:none}
-.dots i.on{background:var(--pink)}
+.nt{position:relative;height:46px;margin:6px auto 0;background:linear-gradient(#0000 10px,#7a5a2e55 10px,#7a5a2e55 12px,#0000 12px,#0000 34px,#7a5a2e55 34px,#7a5a2e55 36px,#0000 36px)}
+.nt b{position:absolute;left:0;width:22px;height:22px}.nt svg{width:22px;height:22px}
+.nt i{position:absolute;width:18px;height:18px;border-radius:50%;background:#e0a868;border:2px solid #5b3310}
+.nt i.b{border-radius:4px;background:#ffd166;border-color:#6b5414}
+.nt i.on{box-shadow:0 0 0 3px var(--pink);transform:scale(1.2)}
+.tl{opacity:.3;transition:opacity .3s}.tl.on{opacity:.95;transition:none}
 #dlg{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(env(safe-area-inset-bottom) + 12px);background:#00000033;z-index:10}
 #dlg[hidden],#startScr[hidden],#endScr[hidden]{display:none}
 .panel{width:min(536px,100%);background:var(--cream);border:4px solid var(--gd);border-radius:24px;padding:14px 16px 10px;box-shadow:0 6px 0 var(--gd)}
@@ -64,7 +67,7 @@ input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;borde
 @keyframes tw{50%{opacity:.25}}
 .st .c{opacity:.38;transition:opacity .15s}
 .st.lit .c{opacity:1;filter:url(#glow)}
-#drumv{transform-box:fill-box;transform-origin:50% 100%}
+#iv0,#iv1{transform-box:fill-box;transform-origin:50% 100%}
 #svg text{font-family:Fredoka,sans-serif;paint-order:stroke;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -86,6 +89,7 @@ input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;borde
         <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#174d34"/><stop offset="1" stop-color="#6fae62"/></linearGradient>
         <linearGradient id="cave" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120c22"/><stop offset="1" stop-color="#33265a"/></linearGradient>
         <linearGradient id="eve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4f9e"/><stop offset=".55" stop-color="#f58a6c"/><stop offset="1" stop-color="#ffd38a"/></linearGradient>
+        <linearGradient id="disco" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140a2b"/><stop offset=".6" stop-color="#47206e"/><stop offset="1" stop-color="#7a3a8a"/></linearGradient>
         <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2459"/><stop offset=".6" stop-color="#5b4a8f"/><stop offset="1" stop-color="#f2a3a8"/></linearGradient>
         <radialGradient id="gold" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#e8b93a"/></radialGradient>
         <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
@@ -132,16 +136,16 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- texts ---------- */
 const T={gsw:{
-title:'Fröschlies',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wer bisch du?',name_ph:'Dini Name',
+title:'Fröschlies',w_guard:'Dä Muurwächter',wall_high:'D Muur isch viel z höch zum Ufehüpfe.',cr_wrong_inst:'Fast! Aber eis Instrumänt hät nöd gstimmt. Nomal!',gd_hello:'Halt! Ich bi dä Muurwächter. Ufe zum {prince} dörf nur, wer mir drü Schätz bringt.',gd_how:'Öppis Goldigs, öppis wo lüüchtet und öppis Feins zum Ässe. Tipp dä Schatz im Säckli aa und denn mich.',gd_flower:'E goldigi Bluem! Die bring ich hüt Abig minere Frau.',gd_crystal:'En lüüchtende Chrischtall – perfekt für mini Nachtwach.',gd_cake:'En Flüügechueche! Min Lieblingschueche!',gd_more:'Merci! Jetzt fehled no {n}.',gd_ready:'Alli drü Schätz! Abgmacht isch abgmacht – ich stell dir d Leitere ane.',gd_after:'Uf gahts! Er wartet scho lang.',pr_call:'{name}! Ich bi da obe! Lass dich vom Wächter nöd abschrecke.',pr_top:'{name}! Du hesch es würkli gschafft. Ich ha so uf dich gwartet…',h_ladder:'D Leitere staht. Tipp druf und chlätter ufe!',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wer bisch du?',name_ph:'Dini Name',
 start:'Los gahts!',newgame:'Neu afange',cont:'Wiiterspiele als {name}',need_name:'Gib zersch dini Name ii.',
 tap:'tippe zum wiiter ›',bag_empty:'Dis Säckli isch no leer.',pick_target:'Wo wotsch es bruuche?',use_fail:'Das bringt da nüt.',
 next:'Wiiter',kiss:'Es Müntschi gä',
-s_map:'Charte',s_pond:'Seerose-Teich',s_forest:'Pilzwald',s_cave:'Glüehwürmli-Höhli',s_stage:'Grille-Bühni',s_final:'Goldigi Seerose',
+s_map:'Charte',s_pond:'Seerose-Teich',s_forest:'Pilzwald',s_cave:'Glüehwürmli-Höhli',s_stage:'D Tanzbühni',s_final:'D Schlossmuur',
 map_locked:'Det hii chunsch erscht spöter.',map_done:'Das hesch scho gschafft!',
-w_dragon:'D Libelle',w_toad:'Dä alt Chrott',w_snail:'D Schnägg',w_queen:'D Glüehwürmli-Königin',w_cricket:'Dä Grille-Dirigänt',w_hint:'Glüehwürmli Lilli',
+w_dragon:'D Libelle',w_toad:'Dä alt Chrott',w_snail:'D Schnägg',w_queen:'D Glüehwürmli-Königin',w_cricket:'Dä Grille-Bandleader',w_hint:'Glüehwürmli Lilli',
 intro1:'Psst, {name}! Ich ha en Brief für dich.',
-intro2:'«Hoi {name}! Ich warte uf dich uf de goldige Seerose. Bring mir drü Gschänkli mit – und es Müntschi. Din {prince}»',
-intro3:'Drü Gschänkli? Denn mach ich mich am beschte grad uf de Wäg!',
+intro2:'«Hoi {name}! Ich warte uf dich zoberst uf de Schlossmuur. Dä Wächter lahd aber nur die ufe, wo ihm drü Schätz bringt. Din {prince}»',
+intro3:'Drü Schätz für de Wächter? Denn mach ich mich am beschte grad uf de Wäg!',
 how:'Tipp uf dä Bode zum Hüpfe und uf Sache zum se aaluege. Wotsch öppis us em Säckli bruuche: zersch d Sach tippe, denn s Ziel.',
 empty:['Da isch nüt.','Nüt – nur es bitzli Dräck.','Leider nüt.'],found_fly:'E Flüüge! ({n}/3)',
 toad_hungry:'Grrr… mir knurrt dä Mage. Bring mir drü Flüüge, denn hilf ich dir.',toad_use:'Tipp d Flüüge i dim Säckli aa – und denn mich.',
@@ -154,37 +158,37 @@ r1q:'Ich ha es Bett und schlafe nie. Ich ha es Muul und isse nie. Was bin ich?',
 r2q:'Je meh dass es devo git, desto weniger gsehsch. Was isch es?',r2a:'D Sunne',r2b:'D Dunkelheit',r2c:'Es Glas Wasser',
 snail_wrong:'Hihi, nei. Dänk nomal i aller Rueh.',snail_right1:'Richtig! Und jetzt s zweite…',
 snail_right2:'Bravo! Du dörfsch über mini Brugg. Ich schliich mi uf d Siite… gaaanz langsam.',snail_bye:'Gueti Reis – aber nöd z schnell!',
-flower_got:'E goldigi Bluem! S erschte Gschänkli.',mush:'En Riisepilz. Besser nöd devo ässe.',stream:'Brrr, das Wasser isch chalt.',
+flower_got:'E goldigi Bluem! Dä erscht Schatz für de Wächter.',mush:'En Riisepilz. Besser nöd devo ässe.',stream:'Brrr, das Wasser isch chalt.',
 ff_intro:'Willkomme i minere Höhli. Lueg guet, i welere Reihefolg mini Stei lüüchted – und tipp sie gnau eso nache.',
 ff_watch:'Lueg guet…',ff_your:'Jetzt du!',ff_wrong:'Fast! Ich zeig s dir nomal.',ff_round:'Super! Jetzt eine meh…',
 ff_win:'Wunderbar! Nimm dä Chrischtall – er lüüchtet nur für dich.',ff_bye:'Mög dis Liechtli nie usgah.',
-crystal_got:'En lüüchtende Chrischtall! S zweite Gschänkli.',
-cr_intro:'Mini Band bruucht en Trummler! Los dr dä Rhythmus aa und trummle ihn denn uf de Trummle nache.',
-cr_listen:'Los guet zue…',cr_your:'Jetzt du – trummle!',cr_wrong_count:'Hmm, das sind {n} Schläg gsi, nöd {m}. Nomal!',
+crystal_got:'En lüüchtende Chrischtall! Dä zweit Schatz.',
+cr_intro:'Hüt isch Tanzabig! Los dr dä Rhythmus vo Conga und Chuehglogge aa, denn spielsch en nache – und tanzisch grad mit!',
+cr_listen:'Los guet zue…',cr_your:'Jetzt du – spiel und tanz!',cr_wrong_count:'Hmm, das sind {n} Schläg gsi, nöd {m}. Nomal!',
 cr_wrong_timing:'Fast! Chli meh im Takt. Nomal!',cr_good:'Groovy! Und jetzt dä nächscht…',
-cr_win:'Du bisch en Star! Als Dank: en früsche Flüügechueche.',cr_bye:'Chumm jederziit wieder go trummle!',
-band:'D Grille-Band stimmt grad ihri Instrumänt.',cake_got:'En Flüügechueche! S dritte Gschänkli.',
-pr_hello:'{name}! Du bisch da! Hesch mini drü Gschänkli debii?',pr_how:'Gib sie mir eis nach em andere: zersch s Gschänkli tippe, denn mich.',
-pr_flower:'E goldigi Bluem – fascht so schön wie du.',pr_crystal:'En Chrischtall – er glänzt wie dini Auge.',
-pr_cake:'En Flüügechueche! Du kennsch mich eifach.',pr_ready:'Jetzt fehlt nur no eis…',lotus:'Mmmh, wie das schmöckt…',
+cr_win:'Was für en Tanz! Als Dank: en früsche Flüügechueche.',cr_bye:'Chumm jederziit wieder go tanze!',
+band:'D Grille-Band spielt sich scho warm.',cake_got:'En Flüügechueche! Dä dritt Schatz.',
+
+
+
 end_txt:'Und wenn sie nöd gstorbe sind, denn quaked sie hüt no – zäme.',again:'Nomal spiele',
 h_flies:'Flüüge verstecked sich gärn. Lueg under Blätter, Stei und Blueme – und im Schilf.',
 h_toad:'Dä alt Chrott hät Hunger. Tipp d Flüüge im Säckli aa und denn ihn.',h_boat:'Tipp s Böötli im Säckli aa und denn s Wasser.',
 h_snail:'Red mit de Schnägg. Bi Rätsel hilft s, Wort für Wort z dänke.',h_flower:'D Brugg isch frei. Hol d Goldbluem!',
-h_cave:'Tipp d Königin aa. Säg d Reihefolg lislig vor dich hii.',h_stage:'Tipp dä Dirigänt aa. Zell d Schläg mit und nick im Takt.',
-h_collect:'Tipp uf s Gschänkli zum s iipacke.',h_exit:'Tipp uf s gääle Schild zum wiitergah.',
-h_final:'Gib em {prince} d Gschänkli: zersch s Gschänkli tippe, denn ihn.',h_kiss:'Du weisch, was z tue isch… tipp ufs Härz.',h_map:'Tipp uf dä Ort, wo blinkt.'
+h_cave:'Tipp d Königin aa. Säg d Reihefolg lislig vor dich hii.',h_stage:'Tipp dä Bandleader aa. Lueg obe uf d Note: obe isch d Chuehglogge, unde d Conga.',
+h_collect:'Tipp uf dä Schatz zum en iipacke.',h_exit:'Tipp uf s gääle Schild zum wiitergah.',
+h_final:'Gib em Wächter d Schätz: zersch dä Schatz im Säckli tippe, denn ihn.',h_kiss:'Du weisch, was z tue isch… tipp ufs Härz.',h_map:'Tipp uf dä Ort, wo blinkt.'
 },fr:{
-title:'Fröschlies',sub:'Une aventure tranquille au bord de l’étang',name_label:'Qui es-tu ?',name_ph:'Ton prénom',
+title:'Fröschlies',w_guard:'Le garde du rempart',wall_high:'Le mur est bien trop haut pour sauter.',cr_wrong_inst:'Presque ! Mais un instrument n’était pas le bon. Encore !',gd_hello:'Halte ! Je suis le garde du rempart. Seuls ceux qui m’apportent trois trésors peuvent monter voir {prince}.',gd_how:'Quelque chose de doré, quelque chose qui brille et quelque chose de bon à manger. Touche le trésor dans le sac, puis moi.',gd_flower:'Une fleur dorée ! Je l’offrirai à ma femme ce soir.',gd_crystal:'Un cristal lumineux – parfait pour ma garde de nuit.',gd_cake:'Un gâteau aux mouches ! Mon préféré !',gd_more:'Merci ! Il en manque encore {n}.',gd_ready:'Les trois trésors ! Promis, c’est promis – je t’installe l’échelle.',gd_after:'Vas-y ! Il t’attend depuis longtemps.',pr_call:'{name} ! Je suis là-haut ! N’aie pas peur du garde.',pr_top:'{name} ! Tu as vraiment réussi. Je t’attendais tellement…',h_ladder:'L’échelle est prête. Touche-la et grimpe !',sub:'Une aventure tranquille au bord de l’étang',name_label:'Qui es-tu ?',name_ph:'Ton prénom',
 start:'C’est parti !',newgame:'Nouvelle partie',cont:'Continuer ({name})',need_name:'Écris d’abord ton prénom.',
 tap:'touche pour continuer ›',bag_empty:'Ton sac est encore vide.',pick_target:'Où veux-tu l’utiliser ?',use_fail:'Ça ne sert à rien ici.',
 next:'Suite',kiss:'Faire un bisou',
-s_map:'Carte',s_pond:'L’étang aux nénuphars',s_forest:'La forêt aux champignons',s_cave:'La grotte des lucioles',s_stage:'La scène des grillons',s_final:'Le nénuphar doré',
+s_map:'Carte',s_pond:'L’étang aux nénuphars',s_forest:'La forêt aux champignons',s_cave:'La grotte des lucioles',s_stage:'La piste de danse',s_final:'Le rempart du château',
 map_locked:'Tu iras là-bas plus tard.',map_done:'Tu as déjà réussi ici !',
 w_dragon:'La libellule',w_toad:'Le vieux crapaud',w_snail:'L’escargot',w_queen:'La reine des lucioles',w_cricket:'Le chef grillon',w_hint:'Luciole Lili',
 intro1:'Psst, {name} ! J’ai une lettre pour toi.',
-intro2:'« Coucou {name} ! Je t’attends sur le nénuphar doré. Apporte-moi trois petits cadeaux… et un bisou. Ton {prince} »',
-intro3:'Trois cadeaux ? Alors je me mets tout de suite en route !',
+intro2:'« Coucou {name} ! Je t’attends tout en haut du rempart. Mais le garde ne laisse monter que ceux qui lui apportent trois trésors. Ton {prince} »',
+intro3:'Trois trésors pour le garde ? Alors je me mets tout de suite en route !',
 how:'Touche le sol pour sauter et les objets pour les examiner. Pour utiliser un objet du sac : touche l’objet, puis la cible.',
 empty:['Rien ici.','Rien… juste un peu de boue.','Dommage, rien.'],found_fly:'Une mouche ! ({n}/3)',
 toad_hungry:'Grrr… j’ai le ventre qui gargouille. Apporte-moi trois mouches et je t’aiderai.',toad_use:'Touche les mouches dans ton sac, puis touche-moi.',
@@ -197,26 +201,26 @@ r1q:'J’ai un lit mais je ne dors jamais. J’ai une bouche mais je ne mange ja
 r2q:'Plus il y en a, moins on voit. Qu’est-ce que c’est ?',r2a:'Le soleil',r2b:'L’obscurité',r2c:'Un verre d’eau',
 snail_wrong:'Hihi, non. Réfléchis encore, tranquillement.',snail_right1:'Exact ! Et maintenant, la deuxième…',
 snail_right2:'Bravo ! Tu peux traverser mon pont. Je me pousse… tout doucement.',snail_bye:'Bon voyage – mais pas trop vite !',
-flower_got:'Une fleur dorée ! Le premier cadeau.',mush:'Un champignon géant. Mieux vaut ne pas y goûter.',stream:'Brrr, l’eau est froide.',
+flower_got:'Une fleur dorée ! Le premier trésor pour le garde.',mush:'Un champignon géant. Mieux vaut ne pas y goûter.',stream:'Brrr, l’eau est froide.',
 ff_intro:'Bienvenue dans ma grotte. Regarde bien dans quel ordre mes pierres s’allument, puis touche-les dans le même ordre.',
 ff_watch:'Regarde bien…',ff_your:'À toi !',ff_wrong:'Presque ! Je te remontre.',ff_round:'Super ! Une de plus…',
 ff_win:'Merveilleux ! Prends ce cristal, il ne brille que pour toi.',ff_bye:'Que ta petite lumière ne s’éteigne jamais.',
-crystal_got:'Un cristal lumineux ! Le deuxième cadeau.',
-cr_intro:'Mon orchestre a besoin d’un batteur ! Écoute le rythme, puis rejoue-le sur le tambour.',
-cr_listen:'Écoute bien…',cr_your:'À toi – joue le rythme !',cr_wrong_count:'Hmm, tu as tapé {n} coups au lieu de {m}. Encore !',
+crystal_got:'Un cristal lumineux ! Le deuxième trésor.',
+cr_intro:'Ce soir, on danse ! Écoute le rythme de la conga et de la cloche, puis rejoue-le – et danse en même temps !',
+cr_listen:'Écoute bien…',cr_your:'À toi – joue et danse !',cr_wrong_count:'Hmm, tu as tapé {n} coups au lieu de {m}. Encore !',
 cr_wrong_timing:'Presque ! Un peu plus en rythme. Encore !',cr_good:'Génial ! Et le suivant…',
-cr_win:'Tu es une star ! Pour te remercier : un gâteau aux mouches tout frais.',cr_bye:'Reviens jouer du tambour quand tu veux !',
-band:'L’orchestre de grillons accorde ses instruments.',cake_got:'Un gâteau aux mouches ! Le troisième cadeau.',
-pr_hello:'{name} ! Te voilà ! Tu as apporté mes trois petits cadeaux ?',pr_how:'Donne-les-moi un par un : touche le cadeau, puis moi.',
-pr_flower:'Une fleur dorée… presque aussi belle que toi.',pr_crystal:'Un cristal… il brille comme tes yeux.',
-pr_cake:'Un gâteau aux mouches ! Tu me connais si bien.',pr_ready:'Il ne manque plus qu’une chose…',lotus:'Mmmh, quel doux parfum…',
+cr_win:'Quelle danse ! Pour te remercier : un gâteau aux mouches tout frais.',cr_bye:'Reviens danser quand tu veux !',
+band:'L’orchestre de grillons s’échauffe.',cake_got:'Un gâteau aux mouches ! Le troisième trésor.',
+
+
+
 end_txt:'Et ils vécurent heureux et eurent beaucoup de têtards.',again:'Rejouer',
 h_flies:'Les mouches aiment se cacher. Regarde sous les feuilles, les pierres, les fleurs… et dans les roseaux.',
 h_toad:'Le vieux crapaud a faim. Touche les mouches dans le sac, puis lui.',h_boat:'Touche le bateau dans le sac, puis l’eau.',
 h_snail:'Parle à l’escargot. Pour les devinettes, pense mot par mot.',h_flower:'Le pont est libre. Va chercher la fleur dorée !',
-h_cave:'Touche la reine. Répète l’ordre tout bas.',h_stage:'Touche le chef d’orchestre. Compte les coups et hoche la tête en rythme.',
-h_collect:'Touche le cadeau pour le ramasser.',h_exit:'Touche le panneau jaune pour continuer.',
-h_final:'Donne les cadeaux à {prince} : touche le cadeau, puis lui.',h_kiss:'Tu sais ce qu’il te reste à faire… touche le cœur.',h_map:'Touche le lieu qui clignote.'
+h_cave:'Touche la reine. Répète l’ordre tout bas.',h_stage:'Touche le chef d’orchestre. Regarde les notes en haut : en haut la cloche, en bas la conga.',
+h_collect:'Touche le trésor pour le ramasser.',h_exit:'Touche le panneau jaune pour continuer.',
+h_final:'Donne les trésors au garde : touche le trésor dans le sac, puis lui.',h_kiss:'Tu sais ce qu’il te reste à faire… touche le cœur.',h_map:'Touche le lieu qui clignote.'
 }};
 
 /* ---------- state ---------- */
@@ -251,7 +255,8 @@ const snd={
   splash:()=>noise(.6,.35,800),
   click:()=>osc(620,0,.05,'square',.03),
   tone:i=>osc([523,587,659,784,880][i],0,.5,'sine',.22),
-  drum:()=>{osc(170,55,.28,'sine',.55);noise(.06,.15,3000,'highpass')},
+  conga:()=>{osc(340,210,.22,'sine',.5);osc(680,0,.05,'triangle',.08);noise(.03,.12,1800)},
+  bell:()=>{osc(560,0,.28,'square',.05);osc(845,0,.28,'square',.05);noise(.02,.1,4000,'highpass')},
   kiss:()=>{noise(.07,.35,2600,'highpass');osc(1500,700,.12,'sine',.1,.02)},
   win:()=>[523,659,784,1047].forEach((f,i)=>osc(f,0,.32,'triangle',.15,i*.13))
 };
@@ -284,7 +289,8 @@ function frog(o={}){
 ${L('M-12 -50 C-19 -34 -21 -18 -18 -5',5)}${L('M12 -50 C19 -34 21 -18 18 -5',5)}${toes(-18)}${toes(18)}
 <ellipse cx="0" cy="-78" rx="29" ry="35" fill="${s}" stroke="${d}" stroke-width="3"/>
 <ellipse cx="0" cy="-73" rx="20" ry="25" fill="${b}"/><ellipse cx="-9" cy="-84" rx="5" ry="8" fill="#fff" opacity=".35"/>
-${AR.map(a=>L(a[0],4)+`<circle cx="${a[1]}" cy="${a[2]}" r="4.5" fill="${s}" stroke="${d}" stroke-width="2"/>`).join('')}
+${o.spear?`<path d="M34 4 V-196" stroke="#6b4421" stroke-width="5" stroke-linecap="round"/><path d="M34 -218 L26 -194 H42Z" fill="#cfd6e6" stroke="#4a5560" stroke-width="2"/>`:''}${AR.map(a=>L(a[0],4)+`<circle cx="${a[1]}" cy="${a[2]}" r="4.5" fill="${s}" stroke="${d}" stroke-width="2"/>`).join('')}
+${o.helmet?`<path d="M-17 -150 Q-17 -174 0 -175 Q17 -174 17 -150Z" fill="#b8c2cc" stroke="#4a5560" stroke-width="3"/><path d="M0 -175 Q8 -194 26 -194 Q14 -184 12 -170" fill="#e0443e" stroke="#7a1d18" stroke-width="2"/>`:''}
 <circle cx="-${ex}" cy="${ey}" r="14" fill="${s}" stroke="${d}" stroke-width="3"/><circle cx="${ex}" cy="${ey}" r="14" fill="${s}" stroke="${d}" stroke-width="3"/>
 <ellipse cx="0" cy="-120" rx="38" ry="25" fill="${s}" stroke="${d}" stroke-width="3"/>
 <circle cx="-${ex}" cy="${ey}" r="11" fill="${s}"/><circle cx="${ex}" cy="${ey}" r="11" fill="${s}"/>
@@ -293,9 +299,9 @@ ${eyesIn}${MO[m]||MO.happy}${blush}
 ${m==='sad'?`<path d="M-27 -130 q-5 8 0 11 q5 -3 0 -11Z" fill="#7cc8ff" stroke="#2a7fbf" stroke-width="1.5"/>`:''}
 ${o.crown?`<path d="M-13 -150 L-16 -168 L-7 -159 L0 -172 L7 -159 L16 -168 L13 -150Z" fill="#f5c518" stroke="#a87c00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="0" cy="-158" r="2.5" fill="#e0443e"/>`:''}
 ${o.flower?`<g transform="translate(-37 -134)">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-6" rx="4" ry="6" fill="#ff8fb1" stroke="#c2185b" stroke-width="1.2" transform="rotate(${a})"/>`).join('')}<circle r="3.5" fill="#ffd54a"/></g>`:''}
-${o.glasses?`<g fill="none" stroke="#3a3a3a" stroke-width="2.5"><circle cx="-${ex}" cy="${ey}" r="13"/><circle cx="${ex}" cy="${ey}" r="13"/><path d="M-6 ${ey} Q0 ${ey-4} 6 ${ey}"/></g>`:''}`;
+${o.stache?`<path d="M0 -116 Q-10 -122 -22 -114 Q-16 -110 0 -113 Q16 -110 22 -114 Q10 -122 0 -116Z" fill="#5b3a1e"/>`:''}${o.glasses?`<g fill="none" stroke="#3a3a3a" stroke-width="2.5"><circle cx="-${ex}" cy="${ey}" r="13"/><circle cx="${ex}" cy="${ey}" r="13"/><path d="M-6 ${ey} Q0 ${ey-4} 6 ${ey}"/></g>`:''}`;
 }
-const flora=m=>frog({skin:'#93c93b',dark:'#2f5d12',belly:'#e3f37e',mood:m,flower:1});
+const flora=(m,arms)=>frog({skin:'#93c93b',dark:'#2f5d12',belly:'#e3f37e',mood:m,flower:1,arms});
 const prince=(m,arms)=>frog({skin:'#5fa52a',dark:'#24500c',belly:'#d7ee6a',crown:1,mood:m,arms});
 const HEART='M0 6 C-14 -4 -8 -16 0 -9 C8 -16 14 -4 0 6Z';
 
@@ -337,9 +343,9 @@ function snail(x,y){return `<g data-id="snail" transform="translate(${x} ${y})">
 const F={x:200,y:530,by:530,flip:1,mood:'happy',sx:1,sy:1,hide:false,mt:0};
 let fg=null;
 const scAt=y=>.42+y*.00062;
-function renderFrog(){if(F.hide){actor.innerHTML='';fg=null;return}actor.innerHTML=`<g>${flora(F.mood)}</g>`;fg=actor.firstChild;place()}
+function renderFrog(){if(F.hide){actor.innerHTML='';fg=null;return}actor.innerHTML=`<g>${flora(F.mood,F.arms)}</g>`;fg=actor.firstChild;place()}
 function place(){if(!fg)return;const s=scAt(F.by);fg.setAttribute('transform',`translate(${F.x.toFixed(1)} ${F.y.toFixed(1)}) scale(${(F.flip*s*F.sx).toFixed(3)} ${(s*F.sy).toFixed(3)})`)}
-function mood(m,ms){F.mood=m;renderFrog();clearTimeout(F.mt);if(ms)F.mt=setTimeout(()=>{F.mood='happy';renderFrog()},ms)}
+function mood(m,ms){F.mood=m;F.arms=null;renderFrog();clearTimeout(F.mt);if(ms)F.mt=setTimeout(()=>{F.mood='happy';F.arms=null;renderFrog()},ms)}
 let busy=false;
 function hopTo(x,y,cb){
   const x0=F.x,y0=F.by,dist=Math.hypot(x-x0,y-y0);
@@ -550,48 +556,59 @@ function playSeq(){cv.state='show';cv.idx=0;banner(t('ff_watch'));
   later(()=>{cv.state='input';banner(t('ff_your'))},800+cv.seq.length*800)}
 
 /* stage */
-const RP=[[0,1,2,3],[0,1,2,2.5,3],[0,.5,1,2,2.5,3]],BEAT=650;
-const rs={state:'idle',taps:[],et:0};
-SC.stage={bg:'#ffd38a',start:{x:335,y:578},
-  walk:p=>p.y>=430?{x:cl(p.x,30,370),y:cl(p.y,530,615)}:null,
+const STARS=Array.from({length:28},()=>[Math.random()*400,Math.random()*230,Math.random()*1.6+.8]);
+const RP=[[[0,0],[1,0],[2,1],[3,0]],[[0,0],[.5,0],[1,1],[2,0],[2.5,1],[3,1]],[[0,1],[.5,0],[1,0],[1.5,1],[2,0],[2.5,0],[3,1]]],BEAT=600;
+const rs={state:'idle',taps:[],et:0,dm:0};
+const MINI={bell:'<svg viewBox="0 0 20 20"><path d="M6 3 H14 L18 15 H2Z" fill="#ffd166" stroke="#6b5414" stroke-width="1.5"/></svg>',
+  conga:'<svg viewBox="0 0 20 20"><path d="M5 18 Q3 10 6 2 H14 Q17 10 15 18Z" fill="#c27a3a" stroke="#5b3310" stroke-width="1.5"/><ellipse cx="10" cy="2.5" rx="4" ry="1.5" fill="#f6ead0"/></svg>'};
+const TILEC=['#ff6f91','#ffd166','#7ae582','#6ec6ff','#c792ea'];
+SC.stage={bg:'#2a1840',start:{x:205,y:590},
+  walk:p=>p.y>=470?{x:cl(p.x,30,370),y:cl(p.y,565,615)}:null,
   enter(){rs.state='idle';banner('')},
-  draw(){const f=fs();
-    return `<rect x="-400" y="-600" width="1200" height="1000" fill="url(#eve)"/>
-<circle cx="300" cy="300" r="60" fill="#ffe8a0" opacity=".9"/>
-<path d="M-400 290 Q100 260 200 285 T800 280 V400 H-400Z" fill="#7a5a8a" opacity=".6"/>
-<path d="M-400 300 Q200 280 800 300 V1300 H-400Z" fill="#7cb24a"/>
-<path d="M-400 520 Q200 500 800 520 V1300 H-400Z" fill="#8cc152"/>
-<path d="M-20 70 Q200 140 420 70" stroke="#4a2a0c" stroke-width="2" fill="none"/>
-<g pointer-events="none">${[0,1,2,3,4,5,6,7,8].map(i=>{const x=-10+i*52,y=70+Math.sin(i/8*Math.PI)*36;return `<circle cx="${x}" cy="${y+8}" r="6" fill="${['#ff6f91','#ffd166','#7ae582','#6ec6ff'][i%4]}" class="tw" style="animation-delay:${i*.25}s"/>`}).join('')}</g>
-<g pointer-events="none"><ellipse cx="190" cy="405" rx="170" ry="44" fill="#4f9a2c" stroke="#2f5d12" stroke-width="4"/><path d="M40 405 H340 M190 365 V445 M110 380 L190 405 L130 438 M270 380 L190 405 L250 438" stroke="#3a7a1c" stroke-width="2" fill="none"/></g>
-<g data-id="band">${cricket(120,400,.55,1,'<ellipse cx="22" cy="-50" rx="9" ry="13" fill="#b5651d" stroke="#4a2a0c" stroke-width="2"/><path d="M22 -64 V-84" stroke="#4a2a0c" stroke-width="3"/>')}${cricket(190,392,.6,1,'<path d="M-20 -60 L30 -40" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>')}${cricket(262,400,.55,-1,'<circle cx="20" cy="-46" r="11" fill="#ffd166" stroke="#4a2a0c" stroke-width="2"/>')}<rect x="80" y="320" width="220" height="90" fill="transparent"/></g>
-<g data-id="cond">${hit(90,130,8).replace('<rect ','<rect transform="translate(80 470)" ')}${cricket(80,470,.85,1,'<path d="M22 -50 L48 -80" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M-8 -64 L8 -58 L-8 -52Z M8 -64 L-8 -58 L8 -52Z" fill="#e0245e"/>')}</g>
-<g data-id="drum" transform="translate(240 512)">${hit(130,120,8)}<ellipse rx="56" ry="9" fill="#000" opacity=".15"/><g id="drumv">
-<ellipse cx="0" cy="-12" rx="52" ry="13" fill="#b3261e" stroke="#5e0f0a" stroke-width="3"/><rect x="-52" y="-78" width="104" height="66" fill="#e0443e"/><path d="M-52 -78 V-12 M52 -78 V-12" stroke="#5e0f0a" stroke-width="3"/>
-<path d="M-48 -70 L-30 -20 L-12 -70 L6 -20 L24 -70 L42 -20" stroke="#ffd166" stroke-width="3" fill="none" stroke-linejoin="round"/>
-<ellipse cx="0" cy="-78" rx="52" ry="13" fill="#f6ead0" stroke="#5e0f0a" stroke-width="3"/></g></g>
-${f.won&&!f.cake?`<g data-id="cake" transform="translate(150 585)"><circle r="40" fill="transparent"/><g class="pulse">${iconAt('cake',0,-8,60)}</g></g>`:''}
-${f.cake?exitSign(52,612):''}`},
+  draw(){const f=fs();let tiles='';
+    for(let r=0;r<7;r++)for(let c=-2;c<10;c++)tiles+=`<rect class="tl" x="${c*50}" y="${440+r*36}" width="50" height="36" fill="${TILEC[(r*3+c+20)%5]}"/>`;
+    return `<rect x="-400" y="-600" width="1200" height="1100" fill="url(#disco)"/>
+<g pointer-events="none">${STARS.slice(0,16).map((s,i)=>`<circle cx="${s[0].toFixed(0)}" cy="${(s[1]*1.2).toFixed(0)}" r="${s[2].toFixed(1)}" fill="#fff" class="tw" style="animation-delay:${(i%5)*.4}s"/>`).join('')}</g>
+<g pointer-events="none" opacity=".22">${[['#ff6f91',-60,60],['#6ec6ff',90,150],['#ffd166',230,290],['#7ae582',360,440]].map((b,i)=>`<path d="M196 80 L${b[1]} 640 L${b[2]} 640 L204 80Z" fill="${b[0]}" class="tw" style="animation-delay:${i*.5}s"/>`).join('')}</g>
+<path d="M200 -10 V46" stroke="#cfd6e6" stroke-width="2"/>
+<g transform="translate(200 72)" pointer-events="none"><circle r="26" fill="#cfd6e6" stroke="#5a6278" stroke-width="2.5"/><path d="M-26 0 H26 M-23 -12 H23 M-23 12 H23 M0 -26 V26 M-12 -23 Q-17 0 -12 23 M12 -23 Q17 0 12 23" stroke="#8a93a8" stroke-width="1.2" fill="none"/>${[[-10,-14],[8,-6],[-4,8],[14,12]].map((p,i)=>`<rect x="${p[0]}" y="${p[1]}" width="6" height="6" fill="#fff" class="tw" style="animation-delay:${i*.3}s"/>`).join('')}</g>
+<path d="M-400 330 H800 V440 H-400Z" fill="#3b2160"/><path d="M-400 330 H800" stroke="#c792ea" stroke-width="3"/>
+<g pointer-events="none">${tiles}</g>
+<g data-id="band">${cricket(130,420,.5,1,'<ellipse cx="22" cy="-50" rx="9" ry="13" fill="#b5651d" stroke="#4a2a0c" stroke-width="2"/><path d="M22 -64 V-84" stroke="#4a2a0c" stroke-width="3"/>')}${cricket(200,412,.55,1,'<path d="M-20 -60 L30 -40" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>')}${cricket(270,420,.5,-1,'<circle cx="20" cy="-46" r="11" fill="#ffd166" stroke="#4a2a0c" stroke-width="2"/>')}<rect x="90" y="340" width="220" height="85" fill="transparent"/></g>
+<g data-id="cond"><rect x="0" y="360" width="90" height="125" fill="transparent"/>${cricket(45,480,.72,1,'<path d="M22 -50 L48 -80" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M-8 -64 L8 -58 L-8 -52Z M8 -64 L-8 -58 L8 -52Z" fill="#e0245e"/>')}</g>
+<g data-id="conga" transform="translate(112 552)">${hit(110,130,8)}<ellipse rx="48" ry="8" fill="#000" opacity=".2"/><g id="iv0">
+<path d="M-40 0 Q-46 -50 -36 -96 H-6 Q4 -50 -2 0Z" fill="#c27a3a" stroke="#5b3310" stroke-width="3"/><path d="M-42 -30 H-2 M-40 -70 H-4" stroke="#ffd166" stroke-width="3"/><ellipse cx="-21" cy="-96" rx="15" ry="5" fill="#f6ead0" stroke="#5b3310" stroke-width="2.5"/>
+<path d="M4 0 Q-2 -42 8 -80 H34 Q44 -42 38 0Z" fill="#a8652a" stroke="#5b3310" stroke-width="3"/><path d="M2 -26 H40 M6 -58 H38" stroke="#ffd166" stroke-width="3"/><ellipse cx="21" cy="-80" rx="13" ry="4.5" fill="#f6ead0" stroke="#5b3310" stroke-width="2.5"/></g></g>
+<g data-id="bell" transform="translate(300 552)">${hit(110,130,8)}<ellipse rx="40" ry="7" fill="#000" opacity=".2"/><path d="M0 0 V-100 M0 0 L-22 4 M0 0 L22 4" stroke="#3d3f4a" stroke-width="5" stroke-linecap="round"/><g id="iv1">
+<path d="M-2 -110 H18 Q26 -110 26 -104" stroke="#3d3f4a" stroke-width="4" fill="none"/><path d="M8 -104 H32 L46 -52 H-6Z" fill="#d9b44a" stroke="#6b5414" stroke-width="3" stroke-linejoin="round"/><ellipse cx="20" cy="-52" rx="26" ry="6" fill="#5a4512" stroke="#6b5414" stroke-width="2"/><path d="M14 -96 L8 -60" stroke="#fff3b0" stroke-width="3" stroke-linecap="round"/></g></g>
+${f.won&&!f.cake?`<g data-id="cake" transform="translate(205 500)"><circle r="40" fill="transparent"/><g class="pulse">${iconAt('cake',0,-8,60)}</g></g>`:''}
+${f.cake?exitSign(360,622):''}`},
   tap(id){const f=fs();
     if(id==='band')return talk([[S.name,t('band')]]);
-    if(id==='cond')return approach(80,470,()=>{if(f.won)return talk([[t('w_cricket'),t('cr_bye')]]);
+    if(id==='cond')return approach(45,470,()=>{if(f.won)return talk([[t('w_cricket'),t('cr_bye')]]);
       if(rs.state==='listen')return;
-      if(!f.met)return talk([[t('w_cricket'),t('cr_intro')]],()=>{f.met=1;save();listen()});listen()});
-    if(id==='drum'){drumHit();if(rs.state!=='play')return;const p=RP[f.round||0];
-      rs.taps.push(performance.now());patB(t('cr_your'),p,rs.taps.length);clearTimeout(rs.et);
+      const go=()=>hopTo(205,590,()=>{face(300);listen()});if(!f.met)return talk([[t('w_cricket'),t('cr_intro')]],()=>{f.met=1;save();go()});go()});
+    if(id==='conga'||id==='bell'){const i=id==='bell'?1:0;inst(i);if(rs.state!=='play')return dance();
+      const p=RP[f.round||0];rs.taps.push({t:performance.now(),i});dance();patB(t('cr_your'),p,rs.taps.length);clearTimeout(rs.et);
       rs.et=later(judge,rs.taps.length>=p.length?450:2200);return}
-    if(id==='cake')return approach(150,585,()=>{f.cake=1;save();give('cake');floatIcon('cake',150,540);mood('big',1500);redraw();talk([[S.name,t('cake_got')]])});
-    if(id==='exit')return approach(52,612,()=>complete('stage'))},
+    if(id==='cake')return approach(205,500,()=>{f.cake=1;save();give('cake');floatIcon('cake',205,460);mood('big',1500);redraw();talk([[S.name,t('cake_got')]])});
+    if(id==='exit')return approach(360,622,()=>complete('stage'))},
   hint(){const f=fs();return !f.won?'h_stage':!f.cake?'h_collect':'h_exit'}};
-function drumHit(){snd.drum();const v=$('drumv');if(v)try{v.animate([{transform:'scale(1,1)'},{transform:'scale(1.08,.9)'},{transform:'scale(1,1)'}],{duration:180})}catch(e){}}
-function patB(txt,p,lit){banner(txt,`<div class="dots">${p.map((o,i)=>`<i class="${i<lit?'on':''}" style="margin-left:${i?Math.round((o-p[i-1])*30):0}px"></i>`).join('')}</div>`)}
+function inst(i){snd[i?'bell':'conga']();const v=$('iv'+i);if(v)try{v.animate([{transform:'scale(1,1)'},{transform:i?'rotate(8deg)':'scale(1.06,.92)'},{transform:'scale(1,1)'}],{duration:200})}catch(e){}
+  const ts=document.querySelectorAll('.tl');for(let k=0;k<6;k++){const el=ts[Math.floor(Math.random()*ts.length)];if(!el)break;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),260)}}
+const MOVES=[[1,'wave'],[-1,'wave'],[1,'cheeks'],[-1,'hug']];
+function dance(){if(busy)return;const m=MOVES[rs.dm=(rs.dm+1)%MOVES.length];F.flip=m[0];F.arms=m[1];F.mood='big';renderFrog();
+  clearTimeout(F.mt);F.mt=setTimeout(()=>{F.arms=null;F.mood='happy';renderFrog()},700);
+  const t0=performance.now(),y0=F.by;const step=now=>{const k=Math.min(1,(now-t0)/260),a=Math.sin(Math.PI*k);F.y=y0-16*a;F.sy=1+.1*a;F.sx=1-.06*a;place();if(k<1)requestAnimationFrame(step);else{F.y=y0;F.sx=F.sy=1;place()}};requestAnimationFrame(step)}
+function patB(txt,p,lit){const W=36;banner(txt,`<div class="nt" style="width:${Math.round(p[p.length-1][0]*W)+56}px"><b style="top:0">${MINI.bell}</b><b style="top:24px">${MINI.conga}</b>${p.map((o,i)=>`<i class="${o[1]?'b':'c'}${i<lit?' on':''}" style="left:${Math.round(34+o[0]*W)}px;top:${o[1]?2:26}px"></i>`).join('')}</div>`)}
 function listen(){const p=RP[fs().round||0];rs.state='listen';rs.taps=[];patB(t('cr_listen'),p,0);
-  p.forEach((o,i)=>later(()=>{drumHit();patB(t('cr_listen'),p,i+1)},800+o*BEAT));
-  later(()=>{rs.state='play';rs.taps=[];patB(t('cr_your'),p,0)},800+p[p.length-1]*BEAT+900)}
+  p.forEach((o,i)=>later(()=>{inst(o[1]);patB(t('cr_listen'),p,i+1)},800+o[0]*BEAT));
+  later(()=>{rs.state='play';rs.taps=[];patB(t('cr_your'),p,0)},800+p[p.length-1][0]*BEAT+900)}
 function judge(){const f=fs(),p=RP[f.round||0],a=rs.taps;rs.state='wait';
-  const retry=k=>{snd.wrong();mood('sad',1600);patB(k,p,0);later(listen,2200)};
+  const retry=k=>{snd.wrong();mood('sad',1600);patB(k,p,0);later(listen,2400)};
   if(a.length!==p.length)return retry(t('cr_wrong_count',{n:a.length,m:p.length}));
-  const e=p.slice(1).map((o,i)=>(o-p[i])*BEAT),d=a.slice(1).map((x,i)=>x-a[i]),sum=v=>v.reduce((s,x)=>s+x,0),k=sum(d)/sum(e);
+  if(a.some((x,i)=>x.i!==p[i][1]))return retry(t('cr_wrong_inst'));
+  const e=p.slice(1).map((o,i)=>(o[0]-p[i][0])*BEAT),d=a.slice(1).map((x,i)=>x.t-a[i].t),sum=v=>v.reduce((s,x)=>s+x,0),k=sum(d)/sum(e);
   const ok=k>.55&&k<1.7&&d.every((x,i)=>Math.abs(x/k-e[i])<=Math.max(.32*e[i],115));
   if(!ok)return retry(t('cr_wrong_timing'));
   f.round=(f.round||0)+1;save();snd.pick();mood('big',1400);
@@ -599,40 +616,57 @@ function judge(){const f=fs(),p=RP[f.round||0],a=rs.taps;rs.state='wait';
   patB(t('cr_good'),p,p.length);later(listen,1800)}
 
 /* final */
-const STARS=Array.from({length:28},()=>[Math.random()*400,Math.random()*230,Math.random()*1.6+.8]);
-const GIFTS=['flower','crystal','cake'],GPOS={flower:[108,352],crystal:[292,350],cake:[312,388]};
-SC.final={bg:'#2c3e74',start:{x:200,y:572},
-  walk:p=>p.y>=470?{x:cl(p.x,30,370),y:cl(p.y,500,615)}:null,
+const GIFTS=['flower','crystal','cake'],GPOS={flower:[352,530],crystal:[384,510],cake:[360,490]};
+const guard=m=>frog({skin:'#7a9a3a',dark:'#33470f',belly:'#dfe8a0',mood:m,arms:'down',helmet:1,spear:1,stache:1});
+SC.final={bg:'#1b2459',start:()=>fs().top?{x:200,y:262}:{x:200,y:578},
+  walk(p){return fs().top?null:p.y>=488?{x:cl(p.x,30,370),y:cl(p.y,515,615)}:null},
   enter(){if(fs().kissed)later(endScreen,300)},
-  draw(){const f=fs(),g=f.g||{},k=f.kissing,px=k?228:200,all=GIFTS.every(x=>g[x]);
+  draw(){const f=fs(),g=f.g||{},k=f.kissing,all=GIFTS.every(x=>g[x]);let bricks='';
+    for(let r=0;r<9;r++){const y=288+r*24;bricks+=`<path d="M-400 ${y} H800" />`;for(let c=-1;c<10;c++){const x=c*48+(r%2?24:0);bricks+=`<path d="M${x} ${y-24} V${y}"/>`}}
     return `<rect x="-400" y="-600" width="1200" height="900" fill="url(#night)"/>
 <g pointer-events="none">${STARS.map((s,i)=>`<circle cx="${s[0].toFixed(0)}" cy="${s[1].toFixed(0)}" r="${s[2].toFixed(1)}" fill="#fff" class="tw" style="animation-delay:${(i%7)*.3}s"/>`).join('')}</g>
-<circle cx="80" cy="90" r="26" fill="#fff4c2" filter="url(#glow)"/>
-<rect x="-400" y="250" width="1200" height="260" fill="#34558f"/>
-<g pointer-events="none" stroke="#ffe08a" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M170 300 h60 M150 420 h100 M180 455 h40 M60 330 h30 M320 440 h40"/></g>
-<g data-id="lotus" transform="translate(340 300)"><circle r="30" fill="transparent"/><ellipse rx="26" ry="8" fill="#4f9a2c" stroke="#2f5d12" stroke-width="2"/>${[-40,-15,15,40].map(a=>`<ellipse cx="0" cy="-12" rx="7" ry="15" fill="#ffb3cf" stroke="#c2185b" stroke-width="1.5" transform="rotate(${a} 0 0)"/>`).join('')}</g>
-<g pointer-events="none"><ellipse cx="200" cy="372" rx="124" ry="32" fill="url(#gold)" stroke="#9c6f0c" stroke-width="4"/><path d="M200 372 L320 360 L322 380Z" fill="#34558f"/></g>
-${GIFTS.filter(x=>g[x]).map(x=>iconAt(x,GPOS[x][0],GPOS[x][1]-18,40)).join('')}
-<g data-id="prince" transform="translate(${px} 368) scale(${k?-.72:.72} .72)"><rect x="-60" y="-200" width="120" height="210" fill="transparent"/>${prince(f.kissed?'love':k?'kiss':'happy',k?'down':all?'hug':'wave')}</g>
-<path d="M-400 492 Q200 470 800 492 V1300 H-400Z" fill="#4f8a3a"/>
-<g pointer-events="none">${[[40,540],[120,600],[300,560],[360,610],[220,620]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#ff8fb1"/><circle cx="${p[0]+9}" cy="${p[1]+4}" r="4" fill="#ffd166"/>`).join('')}</g>
-${all&&!k?`<g data-id="heart" transform="translate(200 452)"><circle r="44" fill="transparent"/><g class="pulse"><path transform="scale(3.2)" d="${HEART}" fill="#ff4d79" stroke="#a3123f" stroke-width="1"/></g><text y="38" font-size="16" font-weight="600" text-anchor="middle" fill="#fff" stroke="#a3123f" stroke-width="4">${esc(t('kiss'))}</text></g>`:''}`},
-  tap(id){const f=fs();
-    if(id==='lotus')return talk([[S.name,t('lotus')]]);
-    if(id==='prince')return hopTo(200,505,()=>{face(200);snd.croak();const g=f.g||{};
-      if(GIFTS.every(x=>g[x]))return talk([[S.prince,t('pr_ready')]]);
-      if(!f.met){f.met=1;save();return talk([[S.prince,t('pr_hello')],[S.prince,t('pr_how')]])}
-      talk([[S.prince,t('pr_how')]])});
+<circle cx="330" cy="80" r="26" fill="#fff4c2" filter="url(#glow)"/>
+<g fill="#2c2350" pointer-events="none"><rect x="20" y="130" width="60" height="140"/><path d="M14 132 L50 80 L86 132Z"/><rect x="300" y="150" width="56" height="120"/><path d="M294 152 L328 104 L362 152Z"/><rect x="44" y="160" width="12" height="18" fill="#ffd166"/><rect x="322" y="180" width="12" height="18" fill="#ffd166"/></g>
+<g data-id="wall"><rect x="-400" y="262" width="1200" height="232" fill="#a29789"/>
+<g stroke="#7d7266" stroke-width="2" fill="none" pointer-events="none">${bricks}</g>
+${Array.from({length:12},(_,i)=>`<rect x="${-40+i*44}" y="236" width="26" height="28" fill="#a29789" stroke="#7d7266" stroke-width="2"/>`).join('')}
+<path d="M-400 262 H800" stroke="#6b6157" stroke-width="4"/></g>
+<g pointer-events="none"><path d="M10 262 Q30 320 12 380 Q-4 430 18 494" stroke="#3f7f1d" stroke-width="4" fill="none"/>${[[20,300],[14,350],[8,410],[16,460]].map(p=>`<ellipse cx="${p[0]+8}" cy="${p[1]}" rx="8" ry="5" fill="#5c9a2c"/>`).join('')}
+<path d="M300 494 V420 Q300 392 330 392 Q360 392 360 420 V494Z" fill="#6b4421" stroke="#3d2410" stroke-width="3"/><path d="M330 394 V494" stroke="#3d2410" stroke-width="2"/>
+<g transform="translate(250 360)"><rect x="-4" y="0" width="8" height="24" fill="#3d2410"/><path d="M0 0 Q-10 -12 0 -26 Q10 -12 0 0Z" fill="#ff9f1c" filter="url(#glow)" class="tw"/></g></g>
+<path d="M-400 490 Q200 478 800 490 V1300 H-400Z" fill="#4f8a3a"/>
+<g pointer-events="none">${[[40,560],[110,610],[230,600],[350,620]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#ff8fb1"/><circle cx="${p[0]+9}" cy="${p[1]+4}" r="4" fill="#ffd166"/>`).join('')}</g>
+${f.ladder?`<g data-id="ladder"><rect x="88" y="240" width="64" height="270" fill="transparent"/><path d="M100 505 V244 M140 505 V244" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>${Array.from({length:11},(_,i)=>`<path d="M100 ${490-i*23} H140" stroke="#b07a43" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>`:''}
+<g data-id="prince" transform="translate(${k?252:262} 262) scale(${k||f.top?-.58:.58} .58)"><rect x="-60" y="-200" width="120" height="210" fill="transparent"/>${prince(f.kissed?'love':k?'kiss':'happy',k?'down':f.top?'hug':'wave')}</g>
+${GIFTS.filter(x=>g[x]).map(x=>iconAt(x,GPOS[x][0],GPOS[x][1]-18,38)).join('')}
+<g data-id="guard" transform="translate(300 512) scale(-.74 .74)"><rect x="-60" y="-210" width="120" height="220" fill="transparent"/>${guard(all?'happy':'think')}</g>
+${f.top&&!k?`<g data-id="heart" transform="translate(231 128)"><circle r="44" fill="transparent"/><g class="pulse"><path transform="scale(3)" d="${HEART}" fill="#ff4d79" stroke="#a3123f" stroke-width="1"/></g><text y="-30" font-size="16" font-weight="600" text-anchor="middle" fill="#fff" stroke="#a3123f" stroke-width="4">${esc(t('kiss'))}</text></g>`:''}`},
+  tap(id){const f=fs(),g=f.g||{};
+    if(id==='wall')return talk([[S.name,t(f.ladder?'h_ladder':'wall_high')]]);
+    if(id==='guard'){if(f.top)return talk([[t('w_guard'),t('gd_after')]]);return approach(300,512,()=>{snd.croak();
+      if(GIFTS.every(x=>g[x]))return talk([[t('w_guard'),t('gd_after')]]);
+      if(!f.met){f.met=1;save();return talk([[t('w_guard'),t('gd_hello')],[t('w_guard'),t('gd_how')]])}
+      talk([[t('w_guard'),t('gd_how')]])})}
+    if(id==='prince'){if(f.top)return kiss();return talk([[S.prince,t('pr_call')]])}
+    if(id==='ladder'){if(!f.top)climb();return}
     if(id==='heart')return kiss()},
-  use(it,id){const f=fs();if(id!=='prince'||!GIFTS.includes(it))return false;
-    hopTo(200,505,()=>{f.g=f.g||{};f.g[it]=1;f.met=1;take(it);save();floatIcon(it,200,300);snd.pick();redraw();
-      const lines=[[S.prince,t('pr_'+it)]];if(GIFTS.every(x=>f.g[x]))lines.push([S.prince,t('pr_ready')]);talk(lines)});return true},
-  hint(){const g=fs().g||{};return GIFTS.every(x=>g[x])?'h_kiss':'h_final'}};
+  use(it,id){const f=fs();if(id!=='guard'||!GIFTS.includes(it)||f.top)return false;
+    approach(300,512,()=>{f.g=f.g||{};f.g[it]=1;f.met=1;take(it);save();floatIcon(it,300,400);snd.pick();redraw();
+      const left=GIFTS.filter(x=>!f.g[x]).length,lines=[[t('w_guard'),t('gd_'+it)]];
+      if(left)lines.push([t('w_guard'),t('gd_more',{n:left})]);
+      else lines.push([t('w_guard'),t('gd_ready')]);
+      talk(lines,()=>{if(!left&&!f.ladder){f.ladder=1;save();snd.win();redraw()}})});return true},
+  hint(){const f=fs(),g=f.g||{};return !GIFTS.every(x=>g[x])?'h_final':!f.top?'h_ladder':'h_kiss'}};
+function climb(){const f=fs();busy=true;hopTo(120,515,()=>{busy=true;F.flip=1;const t0=performance.now(),dur=2800,y0=515,y1=262;let last=-1;
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),y=y0+(y1-y0)*k,r=Math.floor(k*11);if(r!==last){last=r;snd.click()}
+    F.x=120+Math.sin(k*Math.PI*11)*4;F.by=y;F.y=y;place();
+    if(k<1)requestAnimationFrame(step);else{F.x=120;f.top=1;save();busy=false;hopTo(200,262,()=>{face(262);redraw();snd.croak();talk([[S.prince,t('pr_top')]])})}};
+  requestAnimationFrame(step)})}
 function kiss(){const f=fs();busy=true;
-  hopTo(200,505,()=>{busy=true;hopTo(170,374,()=>{busy=true;f.kissing=1;redraw();F.flip=1;mood('kiss');snd.kiss();hearts(198,290,8);
-    later(()=>{snd.kiss();hearts(198,280,10)},800);
-    later(()=>{mood('love');f.kissed=1;S.done.final=1;save();redraw();snd.win();hearts(200,320,18)},1700);
-    later(()=>{busy=false;endScreen()},4200)})})}
+  hopTo(206,262,()=>{busy=true;f.kissing=1;redraw();F.flip=1;mood('kiss');snd.kiss();hearts(230,170,8);
+    later(()=>{snd.kiss();hearts(228,160,10)},800);
+    later(()=>{mood('love');f.kissed=1;S.done.final=1;save();redraw();snd.win();hearts(228,190,18)},1700);
+    later(()=>{busy=false;endScreen()},4200)})}
 function endScreen(){$('eHero').innerHTML=`<g transform="translate(-48 0)">${flora('kiss')}</g><g transform="translate(48 0) scale(-1 1)">${prince('kiss','down')}</g>
 <g class="pulse"><path transform="translate(0 -175) scale(2.4)" d="${HEART}" fill="#ff4d79" stroke="#a3123f" stroke-width="1"/></g>`;
   $('eT').textContent=`${S.name} & ${S.prince}`;$('eTxt').textContent=t('end_txt');$('bAgain').textContent=t('again');$('endScr').hidden=false}
