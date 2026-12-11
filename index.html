@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -226,7 +226,7 @@ h_final:'Donne les trésors au garde : touche le trésor dans le sac, puis lui.'
 /* ---------- state ---------- */
 const PRINCES=['Luca','Noah','Elias','Matteo','Léon','Julien','Nico','Raphaël','Louis','Gabriel','Samuel','Timo','Jonas','Hugo','Mathis','Fabio','Lars','Maxime','Rémy','Florian'];
 const KEY='froschchuss-v1';
-const fresh=()=>({name:'',lang:'gsw',prince:rnd(PRINCES),scene:'start',done:{},inv:{},f:{},mute:false});
+const fresh=()=>({name:'',lang:'fr',prince:rnd(PRINCES),scene:'start',done:{},inv:{},f:{},mute:false});
 let S=fresh();
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(fresh(),r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
