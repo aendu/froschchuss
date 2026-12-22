@@ -269,7 +269,7 @@ const snd={
 };
 
 /* ---------- drawings ---------- */
-const DCOL={black:['#2b2b2b','#0d0d0d','#f4f4f4'],teal:['#2a9d8f','#17605a','#c4ece6'],red:['#d7263d','#7f0f1e','#ffe1e1'],mustard:['#d4a017','#7a5a06','#fff3c4']};
+const DCOL={black:['#2b2b2b','#0d0d0d','#f4f4f4'],teal:['#2a9d8f','#17605a','#c4ece6'],red:['#d7263d','#7f0f1e','#ffe1e1'],mustard:['#F7CE3B','#9a7a08','#fff8dc']};
 const DRESS=(DC,DCD,DCL)=>`<ellipse cx="0" cy="-80" rx="29" ry="31" fill="${DC}" stroke="${DCD}" stroke-width="3"/><path d="M-23 -70 Q-40 -56 -47 -42 Q0 -31 47 -42 Q40 -56 23 -70Z" fill="${DC}" stroke="${DCD}" stroke-width="3" stroke-linejoin="round"/><path d="M-12 -68 L-22 -40 M0 -66 V-36 M12 -68 L22 -40" stroke="${DCD}" stroke-width="1.6" opacity=".55"/><path d="M-15 -96 Q-8 -84 0 -91 Q8 -84 15 -96Z" fill="${DCL}" stroke="${DCD}" stroke-width="2"/><path d="M-26 -70 Q0 -63 26 -70" stroke="${DCD}" stroke-width="3" fill="none"/>`;
 function frog(o={}){
   const s=o.skin||'#93c93b',d=o.dark||'#2f5d12',b=o.belly||'#e3f37e',m=o.mood||'happy';
