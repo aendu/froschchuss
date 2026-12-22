@@ -54,7 +54,6 @@ main{flex:1;position:relative;overflow:hidden;background:#9fd25e}
 .lang button{min-height:44px;padding:0 16px;border-radius:22px;border:3px solid var(--gd);background:var(--cream);font-size:16px;font-weight:500;color:var(--ink)}
 .lang button.on{background:var(--gd);color:#fff}
 .dress{display:flex;gap:10px;align-items:center;justify-content:center}
-.dress span{font-weight:600;color:var(--ink);margin-right:2px}
 .dress button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--gd);padding:0}
 .dress button.on{box-shadow:0 0 0 4px var(--gd);transform:scale(1.12)}
 label{font-weight:600;font-size:18px}
@@ -116,7 +115,7 @@ input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;borde
   <div class="lang"><button data-l="fr">Français</button><button data-l="gsw">Schwiizerdütsch</button></div>
   <label for="nm" id="sName">Wer bisch du? · Qui es-tu ?</label>
   <input id="nm" maxlength="16" autocomplete="off" enterkeyhint="go" placeholder="Name · Prénom">
-  <div class="dress"><span id="sDress">Chleid · Robe</span><button data-c="black" aria-label="schwarz · noir"></button><button data-c="teal" aria-label="petrol · bleu canard"></button><button data-c="red" aria-label="rot · rouge"></button><button data-c="mustard" aria-label="senf · moutarde"></button></div>
+  <div class="dress"><button data-c="black" aria-label="schwarz · noir"></button><button data-c="teal" aria-label="petrol · bleu canard"></button><button data-c="red" aria-label="rot · rouge"></button><button data-c="mustard" aria-label="senf · moutarde"></button></div>
   <button class="big" id="bGo">Los gahts! · C’est parti !</button>
   <button class="ghost" id="bCont" hidden></button>
   <p id="sErr"></p>
@@ -143,7 +142,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- texts ---------- */
 const T={gsw:{
-title:'Fröschlies',dress_label:'Chleid',fence_high:'Dä Zuun isch z höch – ich muess dur s Tor.',h_gate:'S Tor isch offe. Hüpf dure zum {prince} in Garte!',gate_closed:'S Tor isch zue. Dä Wächter laht mich nöd dure.',w_guard:'Dä Torwächter',cr_wrong_inst:'Fast! Aber eis Instrumänt hät nöd gstimmt. Nomal!',gd_hello:'Halt! Ich bi dä Torwächter. In Schlossgarte zum {prince} dörf nur, wer mir drü Schätz bringt.',gd_how:'Öppis Goldigs, öppis wo lüüchtet und öppis Feins zum Ässe. Tipp dä Schatz im Säckli aa und denn mich.',gd_flower:'E goldigi Bluem! Die bring ich hüt Abig minere Frau.',gd_crystal:'En lüüchtende Chrischtall – perfekt für mini Nachtwach.',gd_cake:'En Flüügechueche! Min Lieblingschueche!',gd_more:'Merci! Jetzt fehled no {n}.',gd_ready:'Alli drü Schätz! Abgmacht isch abgmacht – ich mach dir s Tor uf.',gd_after:'Ine mit dir! Er tanzt scho lang ganz elei.',pr_call:'{name}! Chumm, mir tanzed! Ich warte hinter em Tor.',pr_top:'{name}! Du hesch es würkli gschafft. Ich ha so uf dich gwartet…',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wer bisch du?',name_ph:'Dini Name',
+title:'Fröschlies',fence_high:'Dä Zuun isch z höch – ich muess dur s Tor.',h_gate:'S Tor isch offe. Hüpf dure zum {prince} in Garte!',gate_closed:'S Tor isch zue. Dä Wächter laht mich nöd dure.',w_guard:'Dä Torwächter',cr_wrong_inst:'Fast! Aber eis Instrumänt hät nöd gstimmt. Nomal!',gd_hello:'Halt! Ich bi dä Torwächter. In Schlossgarte zum {prince} dörf nur, wer mir drü Schätz bringt.',gd_how:'Öppis Goldigs, öppis wo lüüchtet und öppis Feins zum Ässe. Tipp dä Schatz im Säckli aa und denn mich.',gd_flower:'E goldigi Bluem! Die bring ich hüt Abig minere Frau.',gd_crystal:'En lüüchtende Chrischtall – perfekt für mini Nachtwach.',gd_cake:'En Flüügechueche! Min Lieblingschueche!',gd_more:'Merci! Jetzt fehled no {n}.',gd_ready:'Alli drü Schätz! Abgmacht isch abgmacht – ich mach dir s Tor uf.',gd_after:'Ine mit dir! Er tanzt scho lang ganz elei.',pr_call:'{name}! Chumm, mir tanzed! Ich warte hinter em Tor.',pr_top:'{name}! Du hesch es würkli gschafft. Ich ha so uf dich gwartet…',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wer bisch du?',name_ph:'Dini Name',
 start:'Los gahts!',newgame:'Neu afange',cont:'Wiiterspiele als {name}',need_name:'Gib zersch dini Name ii.',
 tap:'tippe zum wiiter ›',bag_empty:'Dis Säckli isch no leer.',pick_target:'Wo wotsch es bruuche?',use_fail:'Das bringt da nüt.',
 next:'Wiiter',kiss:'Es Müntschi gä',
@@ -186,7 +185,7 @@ h_cave:'Tipp d Königin aa. Säg d Reihefolg lislig vor dich hii.',h_stage:'Tipp
 h_collect:'Tipp uf dä Schatz zum en iipacke.',h_exit:'Tipp uf s gääle Schild zum wiitergah.',
 h_final:'Gib em Wächter d Schätz: zersch dä Schatz im Säckli tippe, denn ihn.',h_kiss:'Du weisch, was z tue isch… tipp ufs Härz.',h_map:'Tipp uf dä Ort, wo blinkt.'
 },fr:{
-title:'Fröschlies',dress_label:'Robe',fence_high:'La clôture est trop haute – je dois passer par le portail.',h_gate:'Le portail est ouvert. Entre rejoindre {prince} dans le jardin !',gate_closed:'Le portail est fermé. Le garde ne me laisse pas passer.',w_guard:'Le gardien du portail',cr_wrong_inst:'Presque ! Mais un instrument n’était pas le bon. Encore !',gd_hello:'Halte ! Je suis le gardien du portail. Seuls ceux qui m’apportent trois trésors peuvent entrer voir {prince} au jardin.',gd_how:'Quelque chose de doré, quelque chose qui brille et quelque chose de bon à manger. Touche le trésor dans le sac, puis moi.',gd_flower:'Une fleur dorée ! Je l’offrirai à ma femme ce soir.',gd_crystal:'Un cristal lumineux – parfait pour ma garde de nuit.',gd_cake:'Un gâteau aux mouches ! Mon préféré !',gd_more:'Merci ! Il en manque encore {n}.',gd_ready:'Les trois trésors ! Promis, c’est promis – je t’ouvre le portail.',gd_after:'Entre ! Il danse tout seul depuis bien trop longtemps.',pr_call:'{name} ! Viens danser avec moi ! Je t’attends derrière le portail.',pr_top:'{name} ! Tu as vraiment réussi. Je t’attendais tellement…',sub:'Une aventure tranquille au bord de l’étang',name_label:'Qui es-tu ?',name_ph:'Ton prénom',
+title:'Fröschlies',fence_high:'La clôture est trop haute – je dois passer par le portail.',h_gate:'Le portail est ouvert. Entre rejoindre {prince} dans le jardin !',gate_closed:'Le portail est fermé. Le garde ne me laisse pas passer.',w_guard:'Le gardien du portail',cr_wrong_inst:'Presque ! Mais un instrument n’était pas le bon. Encore !',gd_hello:'Halte ! Je suis le gardien du portail. Seuls ceux qui m’apportent trois trésors peuvent entrer voir {prince} au jardin.',gd_how:'Quelque chose de doré, quelque chose qui brille et quelque chose de bon à manger. Touche le trésor dans le sac, puis moi.',gd_flower:'Une fleur dorée ! Je l’offrirai à ma femme ce soir.',gd_crystal:'Un cristal lumineux – parfait pour ma garde de nuit.',gd_cake:'Un gâteau aux mouches ! Mon préféré !',gd_more:'Merci ! Il en manque encore {n}.',gd_ready:'Les trois trésors ! Promis, c’est promis – je t’ouvre le portail.',gd_after:'Entre ! Il danse tout seul depuis bien trop longtemps.',pr_call:'{name} ! Viens danser avec moi ! Je t’attends derrière le portail.',pr_top:'{name} ! Tu as vraiment réussi. Je t’attendais tellement…',sub:'Une aventure tranquille au bord de l’étang',name_label:'Qui es-tu ?',name_ph:'Ton prénom',
 start:'C’est parti !',newgame:'Nouvelle partie',cont:'Continuer ({name})',need_name:'Écris d’abord ton prénom.',
 tap:'touche pour continuer ›',bag_empty:'Ton sac est encore vide.',pick_target:'Où veux-tu l’utiliser ?',use_fail:'Ça ne sert à rien ici.',
 next:'Suite',kiss:'Faire un bisou',
@@ -850,7 +849,7 @@ const SPK_ON='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#ff
 const SPK_OFF='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
 function applyLang(){document.documentElement.lang=S.lang==='fr'?'fr':'de-CH';document.title=t('title');
   $('bLang').textContent=S.lang==='fr'?'CH':'FR';$('bSnd').innerHTML=S.mute?SPK_OFF:SPK_ON;
-  $('sTitle').textContent=t('title');$('sSub').textContent=t('sub');$('sName').textContent=t('name_label');$('sDress').textContent=t('dress_label');$('nm').placeholder=t('name_ph');
+  $('sTitle').textContent=t('title');$('sSub').textContent=t('sub');$('sName').textContent=t('name_label');$('nm').placeholder=t('name_ph');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   const resume=S.name&&S.scene!=='start';$('bGo').textContent=resume?t('newgame'):t('start');$('bCont').hidden=!resume;$('bCont').textContent=t('cont');
   if(S.scene!=='start'){$('stitle').textContent=t('s_'+S.scene);redraw()}renderInv();
