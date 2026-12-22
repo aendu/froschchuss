@@ -50,7 +50,7 @@ main{flex:1;position:relative;overflow:hidden;background:#9fd25e}
 .ribbon{background:var(--g);color:#fff;font-weight:700;font-size:clamp(32px,10vw,46px);line-height:1.05;padding:10px 30px 14px;border-radius:0 0 34px 34px;box-shadow:0 5px 0 var(--gd);margin-top:-16px}
 .full p{margin:0;font-size:17px}
 .hero{width:min(330px,88vw);height:auto}
-.lang{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lang{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:max-content;max-width:100%;margin:0 auto}
 .lang button{min-height:44px;padding:0 16px;border-radius:22px;border:3px solid var(--gd);background:var(--cream);font-size:16px;font-weight:500;color:var(--ink)}
 .lang button.on{background:var(--gd);color:#fff}
 .dress{display:flex;gap:10px;align-items:center;justify-content:center}
@@ -113,7 +113,7 @@ input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;borde
   <div class="ribbon" id="sTitle">Fröschlies</div>
   <p id="sSub"></p>
   <svg class="hero" id="sHero" viewBox="-170 -200 340 215"></svg>
-  <div class="lang"><button data-l="gsw">Schwiizerdütsch</button><button data-l="fr">Français</button></div>
+  <div class="lang"><button data-l="fr">Français</button><button data-l="gsw">Schwiizerdütsch</button></div>
   <label for="nm" id="sName">Wer bisch du? · Qui es-tu ?</label>
   <input id="nm" maxlength="16" autocomplete="off" enterkeyhint="go" placeholder="Name · Prénom">
   <div class="dress"><span id="sDress">Chleid · Robe</span><button data-c="black" aria-label="schwarz · noir"></button><button data-c="teal" aria-label="petrol · bleu canard"></button><button data-c="red" aria-label="rot · rouge"></button><button data-c="mustard" aria-label="senf · moutarde"></button></div>
