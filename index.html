@@ -673,7 +673,19 @@ function judge(){const f=fs(),p=pat(),a=rs.taps;rs.state='wait';
 const GIFTS=['flower','crystal','cake'],GPOS={flower:[134,486],crystal:[150,466],cake:[130,462]};
 const guard=m=>frog({skin:'#7a9a3a',dark:'#33470f',belly:'#dfe8a0',mood:m,arms:'down',helmet:1,spear:1,stache:1});
 const fx_=y=>200-(y-380)*.45,GY=[512,578],GM=545,PX=292,PY=505;
-const DANCE=[[1,'wave',0],[1,'cheeks',-10],[-1,'wave',0],[-1,'hug',-10]],TUNE=[523,659,784,659,587,698,880,698,523,659,784,1047,988,784,659,587];
+const DANCE=[[1,'wave',0],[1,'cheeks',-10],[-1,'wave',0],[-1,'hug',-10]],SE=.17;
+const SALSA={clave:[0,3,6,10,12],bell:[0,2,4,6,8,10,12,14],slap:[2,10],open:[6,7,14,15],
+  bass:{3:98,6:131,11:98,14:147},piano:{0:'c',1:'c',3:'c',4:'c',6:'c',8:'g',9:'g',11:'g',12:'g',14:'g'},
+  ch:{c:[523,659,784],g:[494,587,698,784]}};
+function musicLoop(){const f=fs();if(S.scene!=='final'||f.near||f.kissing||f.kissed)return;
+  for(let i=0;i<16;i++){const d=i*SE;
+    if(SALSA.clave.includes(i)){osc(2400,0,.04,'sine',.1,d);osc(1600,0,.05,'sine',.06,d)}
+    if(SALSA.bell.includes(i)){const hi=i%4===0;osc(hi?820:560,0,.09,'square',hi?.03:.02,d);osc(hi?1230:845,0,.07,'square',.015,d)}
+    if(SALSA.slap.includes(i)){osc(420,300,.08,'sine',.12,d);noise(.03,.1,2500,'bandpass',d)}
+    if(SALSA.open.includes(i))osc(i%2?260:300,i%2?190:220,.2,'sine',.22,d);
+    if(SALSA.bass[i])osc(SALSA.bass[i],SALSA.bass[i]*.99,SE*2.6,'triangle',.18,d);
+    if(SALSA.piano[i])SALSA.ch[SALSA.piano[i]].forEach((n,k)=>osc(i%3===1?n*2:n,0,.14,'triangle',.028,d+k*.006))}
+  later(musicLoop,16*SE*1000)}
 function fenceSvg(open){const sc=y=>scAt(y)/.73;let pk='',r1=[],r2=[];
   for(let y=380;y<=690;y+=11){const x=fx_(y),s=sc(y);r1.push(`${x.toFixed(1)} ${(y-14*s).toFixed(1)}`);r2.push(`${x.toFixed(1)} ${(y-30*s).toFixed(1)}`);
     if(y>GY[0]-6&&y<GY[1]+6)continue;
@@ -695,7 +707,7 @@ SC.final={bg:'#1b2459',
   ground(q){if(q.cross)return goIn(()=>hopTo(q.x,q.y));hopTo(q.x,q.y)},
   enter(){const f=fs();if(f.kissed)return later(endScreen,300);
     if(!f.arr){busy=true;F.flip=1;place();later(()=>path([[0,566],[34,575]],()=>{f.arr=1;save()}),250)}
-    if(!f.near)later(princeLoop,400)},
+    if(!f.near){later(princeLoop,400);later(musicLoop,400)}},
   draw(){const f=fs(),g=f.g||{};
     const bush=(x,y,s=1,c='#3f7f2a')=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-14" r="16" fill="${c}" stroke="#1f4a12" stroke-width="2"/><circle cx="12" r="18" fill="${c}" stroke="#1f4a12" stroke-width="2"/><circle cx="0" cy="-12" r="16" fill="${c}" stroke="#1f4a12" stroke-width="2"/></g>`;
     const rose=(x,y)=>`${bush(x,y,.7,'#3d7a28')}${[[-12,-8],[4,-18],[12,-2],[-2,-2]].map(p=>`<circle cx="${x+p[0]}" cy="${y+p[1]}" r="4" fill="#ff5c8a" stroke="#a3123f" stroke-width="1"/>`).join('')}`;
@@ -747,8 +759,8 @@ function princeLoop(){const f=fs();if(S.scene!=='final'||f.near||f.kissing||f.ki
   const el=$('prn');if(el){const i=f.di=((f.di||0)+1)%DANCE.length,d=DANCE[i];
     el.setAttribute('transform',`translate(${PX} ${PY+d[2]}) scale(${(d[0]*.73).toFixed(2)} .73)`);
     el.innerHTML=`<rect x="-60" y="-200" width="120" height="210" fill="transparent"/>${prince('big',d[1])}`;
-    if(!S.mute){const n=f.ni=((f.ni||0)+2)%TUNE.length;osc(TUNE[n],0,.26,'triangle',.05);osc(TUNE[n+1],0,.22,'triangle',.04,.24);osc(TUNE[n]/4,0,.2,'sine',.08)}}
-  later(princeLoop,480)}
+}
+  later(princeLoop,SE*4000)}
 function goIn(cb){const f=fs();if(f.in)return cb&&cb();busy=true;
   path([[fx_(GM)-36,GM],[fx_(GM)+44,GM]],()=>{f.in=1;save();redraw();busy=false;cb&&cb()})}
 function meet(){const f=fs();busy=true;hopTo(PX-58,PY,()=>{f.near=1;save();face(PX);redraw();snd.croak();talk([[S.prince,t('pr_top')]],()=>{busy=false})})}
