@@ -292,7 +292,10 @@ function frog(o={}){
 ${LL('M-12 -50 C-19 -34 -21 -18 -18 -5',5)}${LL('M12 -50 C19 -34 21 -18 18 -5',5)}${toes(-18)}${toes(18)}
 <ellipse cx="0" cy="-78" rx="29" ry="35" fill="${s}" stroke="${d}" stroke-width="3"/>
 <ellipse cx="0" cy="-73" rx="20" ry="25" fill="${b}"/><ellipse cx="-9" cy="-84" rx="5" ry="8" fill="#fff" opacity=".35"/>
-${o.suit?`<ellipse cx="0" cy="-78" rx="29" ry="35" fill="${SU}" stroke="#141c38" stroke-width="3"/><path d="M-14 -104 L0 -62 L14 -104Z" fill="#fff"/><path d="M-14 -104 L-3 -76 L-19 -88Z M14 -104 L3 -76 L19 -88Z" fill="#1d2848" stroke="#141c38" stroke-width="1.5"/><circle cx="0" cy="-55" r="2.5" fill="#f5c518"/><circle cx="0" cy="-46" r="2.5" fill="#f5c518"/><path d="M14 -86 l8 -2 l-1 5Z" fill="#ff8fb1"/>`:''}
+${o.dress?`<ellipse cx="0" cy="-80" rx="29" ry="31" fill="#ff8fb1" stroke="#c2185b" stroke-width="3"/>
+<path d="M-24 -66 Q-36 -44 -46 -26 Q-34 -20 -23 -25 Q-12 -18 0 -24 Q12 -18 23 -25 Q34 -20 46 -26 Q36 -44 24 -66Z" fill="#ff8fb1" stroke="#c2185b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-25 -68 Q0 -60 25 -68" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="0" cy="-64" r="4" fill="#fff" stroke="#c2185b" stroke-width="1.5"/>
+<g fill="#fff">${[[-14,-88],[10,-94],[2,-78],[-26,-38],[-8,-46],[14,-40],[30,-34],[-36,-30]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="2.6"/>`).join('')}</g>`:''}${o.suit?`<ellipse cx="0" cy="-78" rx="29" ry="35" fill="${SU}" stroke="#141c38" stroke-width="3"/><path d="M-14 -104 L0 -62 L14 -104Z" fill="#fff"/><path d="M-14 -104 L-3 -76 L-19 -88Z M14 -104 L3 -76 L19 -88Z" fill="#1d2848" stroke="#141c38" stroke-width="1.5"/><circle cx="0" cy="-55" r="2.5" fill="#f5c518"/><circle cx="0" cy="-46" r="2.5" fill="#f5c518"/><path d="M14 -86 l8 -2 l-1 5Z" fill="#ff8fb1"/>`:''}
 ${o.spear?`<path d="M34 4 V-196" stroke="#6b4421" stroke-width="5" stroke-linecap="round"/><path d="M34 -218 L26 -194 H42Z" fill="#cfd6e6" stroke="#4a5560" stroke-width="2"/>`:''}${AR.map(a=>LL(a[0],4)+`<circle cx="${a[1]}" cy="${a[2]}" r="4.5" fill="${s}" stroke="${d}" stroke-width="2"/>`).join('')}
 ${o.helmet?`<path d="M-17 -150 Q-17 -174 0 -175 Q17 -174 17 -150Z" fill="#b8c2cc" stroke="#4a5560" stroke-width="3"/><path d="M0 -175 Q8 -194 26 -194 Q14 -184 12 -170" fill="#e0443e" stroke="#7a1d18" stroke-width="2"/>`:''}
 <circle cx="-${ex}" cy="${ey}" r="14" fill="${s}" stroke="${d}" stroke-width="3"/><circle cx="${ex}" cy="${ey}" r="14" fill="${s}" stroke="${d}" stroke-width="3"/>
@@ -305,7 +308,7 @@ ${o.crown?`<path d="M-13 -150 L-16 -168 L-7 -159 L0 -172 L7 -159 L16 -168 L13 -1
 ${o.flower?`<g transform="translate(-37 -134)">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-6" rx="4" ry="6" fill="#ff8fb1" stroke="#c2185b" stroke-width="1.2" transform="rotate(${a})"/>`).join('')}<circle r="3.5" fill="#ffd54a"/></g>`:''}
 ${o.suit?`<path d="M0 -93 L-11 -99 V-87Z M0 -93 L11 -99 V-87Z" fill="#e0443e" stroke="#7a1d18" stroke-width="1.5" stroke-linejoin="round"/><circle cx="0" cy="-93" r="3" fill="#e0443e" stroke="#7a1d18" stroke-width="1.2"/>`:''}${o.stache?`<path d="M0 -116 Q-10 -122 -22 -114 Q-16 -110 0 -113 Q16 -110 22 -114 Q10 -122 0 -116Z" fill="#5b3a1e"/>`:''}${o.glasses?`<g fill="none" stroke="#3a3a3a" stroke-width="2.5"><circle cx="-${ex}" cy="${ey}" r="13"/><circle cx="${ex}" cy="${ey}" r="13"/><path d="M-6 ${ey} Q0 ${ey-4} 6 ${ey}"/></g>`:''}`;
 }
-const flora=(m,arms)=>frog({skin:'#93c93b',dark:'#2f5d12',belly:'#e3f37e',mood:m,flower:1,arms});
+const flora=(m,arms)=>frog({skin:'#93c93b',dark:'#2f5d12',belly:'#e3f37e',mood:m,flower:1,dress:1,arms});
 const prince=(m,arms)=>frog({skin:'#5fa52a',dark:'#24500c',belly:'#d7ee6a',suit:1,mood:m,arms});
 const HEART='M0 6 C-14 -4 -8 -16 0 -9 C8 -16 14 -4 0 6Z';
 
