@@ -53,6 +53,10 @@ main{flex:1;position:relative;overflow:hidden;background:#9fd25e}
 .lang{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .lang button{min-height:44px;padding:0 16px;border-radius:22px;border:3px solid var(--gd);background:var(--cream);font-size:16px;font-weight:500;color:var(--ink)}
 .lang button.on{background:var(--gd);color:#fff}
+.dress{display:flex;gap:10px;align-items:center;justify-content:center}
+.dress span{font-weight:600;color:var(--ink);margin-right:2px}
+.dress button{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--gd);padding:0}
+.dress button.on{box-shadow:0 0 0 4px var(--gd);transform:scale(1.12)}
 label{font-weight:600;font-size:18px}
 input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;border-radius:18px;border:3px solid var(--gd);width:min(320px,100%);text-align:center;background:#fff;color:var(--ink)}
 .big{font-size:21px;font-weight:600;background:var(--pink);color:#fff;border:0;border-radius:22px;padding:14px 34px;box-shadow:0 5px 0 #c94468;min-height:54px}
@@ -112,6 +116,7 @@ input{font-family:inherit;font-size:19px;font-weight:500;padding:12px 16px;borde
   <div class="lang"><button data-l="gsw">Schwiizerdütsch</button><button data-l="fr">Français</button></div>
   <label for="nm" id="sName">Wer bisch du? · Qui es-tu ?</label>
   <input id="nm" maxlength="16" autocomplete="off" enterkeyhint="go" placeholder="Name · Prénom">
+  <div class="dress"><span id="sDress">Chleid · Robe</span><button data-c="black" aria-label="schwarz · noir"></button><button data-c="teal" aria-label="petrol · bleu canard"></button><button data-c="red" aria-label="rot · rouge"></button><button data-c="mustard" aria-label="senf · moutarde"></button></div>
   <button class="big" id="bGo">Los gahts! · C’est parti !</button>
   <button class="ghost" id="bCont" hidden></button>
   <p id="sErr"></p>
@@ -138,7 +143,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 
 /* ---------- texts ---------- */
 const T={gsw:{
-title:'Fröschlies',fence_high:'Dä Zuun isch z höch – ich muess dur s Tor.',h_gate:'S Tor isch offe. Hüpf dure zum {prince} in Garte!',gate_closed:'S Tor isch zue. Dä Wächter laht mich nöd dure.',w_guard:'Dä Torwächter',cr_wrong_inst:'Fast! Aber eis Instrumänt hät nöd gstimmt. Nomal!',gd_hello:'Halt! Ich bi dä Torwächter. In Schlossgarte zum {prince} dörf nur, wer mir drü Schätz bringt.',gd_how:'Öppis Goldigs, öppis wo lüüchtet und öppis Feins zum Ässe. Tipp dä Schatz im Säckli aa und denn mich.',gd_flower:'E goldigi Bluem! Die bring ich hüt Abig minere Frau.',gd_crystal:'En lüüchtende Chrischtall – perfekt für mini Nachtwach.',gd_cake:'En Flüügechueche! Min Lieblingschueche!',gd_more:'Merci! Jetzt fehled no {n}.',gd_ready:'Alli drü Schätz! Abgmacht isch abgmacht – ich mach dir s Tor uf.',gd_after:'Ine mit dir! Er tanzt scho lang ganz elei.',pr_call:'{name}! Chumm, mir tanzed! Ich warte hinter em Tor.',pr_top:'{name}! Du hesch es würkli gschafft. Ich ha so uf dich gwartet…',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wer bisch du?',name_ph:'Dini Name',
+title:'Fröschlies',dress_label:'Chleid',fence_high:'Dä Zuun isch z höch – ich muess dur s Tor.',h_gate:'S Tor isch offe. Hüpf dure zum {prince} in Garte!',gate_closed:'S Tor isch zue. Dä Wächter laht mich nöd dure.',w_guard:'Dä Torwächter',cr_wrong_inst:'Fast! Aber eis Instrumänt hät nöd gstimmt. Nomal!',gd_hello:'Halt! Ich bi dä Torwächter. In Schlossgarte zum {prince} dörf nur, wer mir drü Schätz bringt.',gd_how:'Öppis Goldigs, öppis wo lüüchtet und öppis Feins zum Ässe. Tipp dä Schatz im Säckli aa und denn mich.',gd_flower:'E goldigi Bluem! Die bring ich hüt Abig minere Frau.',gd_crystal:'En lüüchtende Chrischtall – perfekt für mini Nachtwach.',gd_cake:'En Flüügechueche! Min Lieblingschueche!',gd_more:'Merci! Jetzt fehled no {n}.',gd_ready:'Alli drü Schätz! Abgmacht isch abgmacht – ich mach dir s Tor uf.',gd_after:'Ine mit dir! Er tanzt scho lang ganz elei.',pr_call:'{name}! Chumm, mir tanzed! Ich warte hinter em Tor.',pr_top:'{name}! Du hesch es würkli gschafft. Ich ha so uf dich gwartet…',sub:'Es gmüetlichs Abentüür im Seerose-Teich',name_label:'Wer bisch du?',name_ph:'Dini Name',
 start:'Los gahts!',newgame:'Neu afange',cont:'Wiiterspiele als {name}',need_name:'Gib zersch dini Name ii.',
 tap:'tippe zum wiiter ›',bag_empty:'Dis Säckli isch no leer.',pick_target:'Wo wotsch es bruuche?',use_fail:'Das bringt da nüt.',
 next:'Wiiter',kiss:'Es Müntschi gä',
@@ -181,7 +186,7 @@ h_cave:'Tipp d Königin aa. Säg d Reihefolg lislig vor dich hii.',h_stage:'Tipp
 h_collect:'Tipp uf dä Schatz zum en iipacke.',h_exit:'Tipp uf s gääle Schild zum wiitergah.',
 h_final:'Gib em Wächter d Schätz: zersch dä Schatz im Säckli tippe, denn ihn.',h_kiss:'Du weisch, was z tue isch… tipp ufs Härz.',h_map:'Tipp uf dä Ort, wo blinkt.'
 },fr:{
-title:'Fröschlies',fence_high:'La clôture est trop haute – je dois passer par le portail.',h_gate:'Le portail est ouvert. Entre rejoindre {prince} dans le jardin !',gate_closed:'Le portail est fermé. Le garde ne me laisse pas passer.',w_guard:'Le gardien du portail',cr_wrong_inst:'Presque ! Mais un instrument n’était pas le bon. Encore !',gd_hello:'Halte ! Je suis le gardien du portail. Seuls ceux qui m’apportent trois trésors peuvent entrer voir {prince} au jardin.',gd_how:'Quelque chose de doré, quelque chose qui brille et quelque chose de bon à manger. Touche le trésor dans le sac, puis moi.',gd_flower:'Une fleur dorée ! Je l’offrirai à ma femme ce soir.',gd_crystal:'Un cristal lumineux – parfait pour ma garde de nuit.',gd_cake:'Un gâteau aux mouches ! Mon préféré !',gd_more:'Merci ! Il en manque encore {n}.',gd_ready:'Les trois trésors ! Promis, c’est promis – je t’ouvre le portail.',gd_after:'Entre ! Il danse tout seul depuis bien trop longtemps.',pr_call:'{name} ! Viens danser avec moi ! Je t’attends derrière le portail.',pr_top:'{name} ! Tu as vraiment réussi. Je t’attendais tellement…',sub:'Une aventure tranquille au bord de l’étang',name_label:'Qui es-tu ?',name_ph:'Ton prénom',
+title:'Fröschlies',dress_label:'Robe',fence_high:'La clôture est trop haute – je dois passer par le portail.',h_gate:'Le portail est ouvert. Entre rejoindre {prince} dans le jardin !',gate_closed:'Le portail est fermé. Le garde ne me laisse pas passer.',w_guard:'Le gardien du portail',cr_wrong_inst:'Presque ! Mais un instrument n’était pas le bon. Encore !',gd_hello:'Halte ! Je suis le gardien du portail. Seuls ceux qui m’apportent trois trésors peuvent entrer voir {prince} au jardin.',gd_how:'Quelque chose de doré, quelque chose qui brille et quelque chose de bon à manger. Touche le trésor dans le sac, puis moi.',gd_flower:'Une fleur dorée ! Je l’offrirai à ma femme ce soir.',gd_crystal:'Un cristal lumineux – parfait pour ma garde de nuit.',gd_cake:'Un gâteau aux mouches ! Mon préféré !',gd_more:'Merci ! Il en manque encore {n}.',gd_ready:'Les trois trésors ! Promis, c’est promis – je t’ouvre le portail.',gd_after:'Entre ! Il danse tout seul depuis bien trop longtemps.',pr_call:'{name} ! Viens danser avec moi ! Je t’attends derrière le portail.',pr_top:'{name} ! Tu as vraiment réussi. Je t’attendais tellement…',sub:'Une aventure tranquille au bord de l’étang',name_label:'Qui es-tu ?',name_ph:'Ton prénom',
 start:'C’est parti !',newgame:'Nouvelle partie',cont:'Continuer ({name})',need_name:'Écris d’abord ton prénom.',
 tap:'touche pour continuer ›',bag_empty:'Ton sac est encore vide.',pick_target:'Où veux-tu l’utiliser ?',use_fail:'Ça ne sert à rien ici.',
 next:'Suite',kiss:'Faire un bisou',
@@ -228,7 +233,7 @@ h_final:'Donne les trésors au garde : touche le trésor dans le sac, puis lui.'
 /* ---------- state ---------- */
 const PRINCES=['Luca','Noah','Elias','Matteo','Léon','Julien','Nico','Raphaël','Louis','Gabriel','Samuel','Timo','Jonas','Hugo','Mathis','Fabio','Lars','Maxime','Rémy','Florian'];
 const KEY='froschchuss-v1';
-const fresh=()=>({name:'',lang:'fr',prince:rnd(PRINCES),scene:'start',done:{},inv:{},f:{},mute:false});
+const fresh=()=>({name:'',lang:'fr',prince:rnd(PRINCES),dress:'black',scene:'start',done:{},inv:{},f:{},mute:false});
 let S=fresh();
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&typeof r==='object')S=Object.assign(fresh(),r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -264,9 +269,8 @@ const snd={
 };
 
 /* ---------- drawings ---------- */
-const DC='#2a9d8f',DCD='#17605a',DCL='#c4ece6';
-const DRESS={
- b:`<ellipse cx="0" cy="-80" rx="29" ry="31" fill="${DC}" stroke="${DCD}" stroke-width="3"/><path d="M-23 -70 Q-40 -56 -47 -42 Q0 -31 47 -42 Q40 -56 23 -70Z" fill="${DC}" stroke="${DCD}" stroke-width="3" stroke-linejoin="round"/><path d="M-12 -68 L-22 -40 M0 -66 V-36 M12 -68 L22 -40" stroke="${DCD}" stroke-width="1.6" opacity=".55"/><path d="M-15 -96 Q-8 -84 0 -91 Q8 -84 15 -96Z" fill="${DCL}" stroke="${DCD}" stroke-width="2"/><path d="M-26 -70 Q0 -63 26 -70" stroke="${DCD}" stroke-width="3" fill="none"/>`};
+const DCOL={black:['#2b2b2b','#0d0d0d','#f4f4f4'],teal:['#2a9d8f','#17605a','#c4ece6'],red:['#d7263d','#7f0f1e','#ffe1e1'],mustard:['#d4a017','#7a5a06','#fff3c4']};
+const DRESS=(DC,DCD,DCL)=>`<ellipse cx="0" cy="-80" rx="29" ry="31" fill="${DC}" stroke="${DCD}" stroke-width="3"/><path d="M-23 -70 Q-40 -56 -47 -42 Q0 -31 47 -42 Q40 -56 23 -70Z" fill="${DC}" stroke="${DCD}" stroke-width="3" stroke-linejoin="round"/><path d="M-12 -68 L-22 -40 M0 -66 V-36 M12 -68 L22 -40" stroke="${DCD}" stroke-width="1.6" opacity=".55"/><path d="M-15 -96 Q-8 -84 0 -91 Q8 -84 15 -96Z" fill="${DCL}" stroke="${DCD}" stroke-width="2"/><path d="M-26 -70 Q0 -63 26 -70" stroke="${DCD}" stroke-width="3" fill="none"/>`;
 function frog(o={}){
   const s=o.skin||'#93c93b',d=o.dark||'#2f5d12',b=o.belly||'#e3f37e',m=o.mood||'happy';
   const L=(p,w)=>`<path d="${p}" fill="none" stroke="${d}" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${p}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -295,7 +299,7 @@ function frog(o={}){
 <g transform="scale(${o.slim||1} 1)">${LL('M-12 -50 C-19 -34 -21 -18 -18 -5',5)}${LL('M12 -50 C19 -34 21 -18 18 -5',5)}${toes(-18)}${toes(18)}
 <ellipse cx="0" cy="-78" rx="29" ry="35" fill="${s}" stroke="${d}" stroke-width="3"/>
 <ellipse cx="0" cy="-73" rx="20" ry="25" fill="${b}"/><ellipse cx="-9" cy="-84" rx="5" ry="8" fill="#fff" opacity=".35"/>
-${o.dress?DRESS[o.dress]:''}${o.suit?`<ellipse cx="0" cy="-78" rx="29" ry="35" fill="${SU}" stroke="#141c38" stroke-width="3"/><path d="M-14 -104 L0 -62 L14 -104Z" fill="#fff"/><path d="M-14 -104 L-3 -76 L-19 -88Z M14 -104 L3 -76 L19 -88Z" fill="#1d2848" stroke="#141c38" stroke-width="1.5"/><circle cx="0" cy="-55" r="2.5" fill="#f5c518"/><circle cx="0" cy="-46" r="2.5" fill="#f5c518"/><path d="M14 -86 l8 -2 l-1 5Z" fill="#ff8fb1"/>`:''}
+${o.dress?DRESS(...(DCOL[o.dress]||DCOL.black)):''}${o.suit?`<ellipse cx="0" cy="-78" rx="29" ry="35" fill="${SU}" stroke="#141c38" stroke-width="3"/><path d="M-14 -104 L0 -62 L14 -104Z" fill="#fff"/><path d="M-14 -104 L-3 -76 L-19 -88Z M14 -104 L3 -76 L19 -88Z" fill="#1d2848" stroke="#141c38" stroke-width="1.5"/><circle cx="0" cy="-55" r="2.5" fill="#f5c518"/><circle cx="0" cy="-46" r="2.5" fill="#f5c518"/><path d="M14 -86 l8 -2 l-1 5Z" fill="#ff8fb1"/>`:''}
 ${o.spear?`<path d="M34 4 V-196" stroke="#6b4421" stroke-width="5" stroke-linecap="round"/><path d="M34 -218 L26 -194 H42Z" fill="#cfd6e6" stroke="#4a5560" stroke-width="2"/>`:''}${AR.map(a=>LL(a[0],4)+`<circle cx="${a[1]}" cy="${a[2]}" r="4.5" fill="${s}" stroke="${d}" stroke-width="2"/>`).join('')}</g>
 ${o.helmet?`<path d="M-17 -150 Q-17 -174 0 -175 Q17 -174 17 -150Z" fill="#b8c2cc" stroke="#4a5560" stroke-width="3"/><path d="M0 -175 Q8 -194 26 -194 Q14 -184 12 -170" fill="#e0443e" stroke="#7a1d18" stroke-width="2"/>`:''}
 <circle cx="-${ex}" cy="${ey}" r="14" fill="${s}" stroke="${d}" stroke-width="3"/><circle cx="${ex}" cy="${ey}" r="14" fill="${s}" stroke="${d}" stroke-width="3"/>
@@ -308,7 +312,7 @@ ${o.crown?`<path d="M-13 -150 L-16 -168 L-7 -159 L0 -172 L7 -159 L16 -168 L13 -1
 ${o.flower?`<g transform="translate(-37 -134)">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-6" rx="4" ry="6" fill="#ff8fb1" stroke="#c2185b" stroke-width="1.2" transform="rotate(${a})"/>`).join('')}<circle r="3.5" fill="#ffd54a"/></g>`:''}
 ${o.suit?`<path d="M0 -93 L-11 -99 V-87Z M0 -93 L11 -99 V-87Z" fill="#e0443e" stroke="#7a1d18" stroke-width="1.5" stroke-linejoin="round"/><circle cx="0" cy="-93" r="3" fill="#e0443e" stroke="#7a1d18" stroke-width="1.2"/>`:''}${o.stache?`<path d="M0 -116 Q-10 -122 -22 -114 Q-16 -110 0 -113 Q16 -110 22 -114 Q10 -122 0 -116Z" fill="#5b3a1e"/>`:''}${o.glasses?`<g fill="none" stroke="#3a3a3a" stroke-width="2.5"><circle cx="-${ex}" cy="${ey}" r="13"/><circle cx="${ex}" cy="${ey}" r="13"/><path d="M-6 ${ey} Q0 ${ey-4} 6 ${ey}"/></g>`:''}`;
 }
-const flora=(m,arms)=>frog({skin:'#93c93b',dark:'#2f5d12',belly:'#e3f37e',mood:m,flower:1,dress:'b',slim:.8,arms});
+const flora=(m,arms)=>frog({skin:'#93c93b',dark:'#2f5d12',belly:'#e3f37e',mood:m,flower:1,dress:S.dress,slim:.8,arms});
 const prince=(m,arms)=>frog({skin:'#5fa52a',dark:'#24500c',belly:'#d7ee6a',suit:1,mood:m,arms});
 const HEART='M0 6 C-14 -4 -8 -16 0 -9 C8 -16 14 -4 0 6Z';
 
@@ -846,7 +850,7 @@ const SPK_ON='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#ff
 const SPK_OFF='<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
 function applyLang(){document.documentElement.lang=S.lang==='fr'?'fr':'de-CH';document.title=t('title');
   $('bLang').textContent=S.lang==='fr'?'CH':'FR';$('bSnd').innerHTML=S.mute?SPK_OFF:SPK_ON;
-  $('sTitle').textContent=t('title');$('sSub').textContent=t('sub');$('sName').textContent=t('name_label');$('nm').placeholder=t('name_ph');
+  $('sTitle').textContent=t('title');$('sSub').textContent=t('sub');$('sName').textContent=t('name_label');$('sDress').textContent=t('dress_label');$('nm').placeholder=t('name_ph');
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   const resume=S.name&&S.scene!=='start';$('bGo').textContent=resume?t('newgame'):t('start');$('bCont').hidden=!resume;$('bCont').textContent=t('cont');
   if(S.scene!=='start'){$('stitle').textContent=t('s_'+S.scene);redraw()}renderInv();
@@ -855,15 +859,17 @@ $('bLang').onclick=()=>{S.lang=S.lang==='fr'?'gsw':'fr';save();applyLang()};
 $('bSnd').onclick=()=>{S.mute=!S.mute;save();applyLang();if(!S.mute){AC();snd.croak()}};
 $('bHint').onclick=()=>{if(dOpen||S.scene==='start')return;AC();talk([[t('w_hint'),t(SC[S.scene].hint())]])};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();applyLang()});
-function begin(name){const keep={lang:S.lang,mute:S.mute};S=Object.assign(fresh(),keep,{name});if(name.toLowerCase()==='diane')S.prince='Ändu';save();$('startScr').hidden=true;$('endScr').hidden=true;AC();snd.croak();go('pond')}
+function begin(name){const keep={lang:S.lang,mute:S.mute,dress:S.dress};S=Object.assign(fresh(),keep,{name});if(name.toLowerCase()==='diane')S.prince='Ändu';save();$('startScr').hidden=true;$('endScr').hidden=true;AC();snd.croak();go('pond')}
 $('bGo').onclick=()=>{const n=$('nm').value.trim();if(!n){$('sErr').textContent=t('need_name');$('nm').focus();return}begin(n)};
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('bGo').click()});
 $('nm').addEventListener('input',()=>{$('sErr').textContent=''});
 $('bCont').onclick=()=>{$('startScr').hidden=true;AC();go(S.scene)};
-$('bAgain').onclick=()=>{S=Object.assign(fresh(),{lang:S.lang,mute:S.mute});save();$('nm').value='';$('endScr').hidden=true;$('startScr').hidden=false;applyLang()};
-$('sHero').innerHTML=`<g transform="translate(-72 0)">${flora('big')}</g><g transform="translate(78 0) scale(-.92 .92)">${prince('happy','hug')}</g>
+$('bAgain').onclick=()=>{S=Object.assign(fresh(),{lang:S.lang,mute:S.mute,dress:S.dress});save();$('nm').value='';$('endScr').hidden=true;$('startScr').hidden=false;applyLang()};
+function drawHero(){$('sHero').innerHTML=`<g transform="translate(-72 0)">${flora('big')}</g><g transform="translate(78 0) scale(-.92 .92)">${prince('happy','hug')}</g>
 <g class="pulse"><path transform="translate(4 -150) scale(2.2)" d="${HEART}" fill="#ff4d79" stroke="#a3123f" stroke-width="1"/></g>`;
-applyLang();renderInv();
+  document.querySelectorAll('.dress button').forEach(b=>{b.style.background=DCOL[b.dataset.c][0];b.classList.toggle('on',b.dataset.c===S.dress)})}
+document.querySelectorAll('.dress button').forEach(b=>b.onclick=()=>{S.dress=b.dataset.c;save();drawHero();AC();snd.click()});
+drawHero();applyLang();renderInv();
 }
 </script>
 </body>
