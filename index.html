@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Fröschlies</title>
-<meta name="claude:search" content="A slow, cosy point-and-click adventure game for phones about a little frog who hops through a pond, a mushroom forest, a firefly cave and a cricket dance floor to collect three treasures for a guard frog, then climbs a castle wall to kiss a frog prince with a crown. Tap to hop, solve riddles, a light-memory puzzle and a conga-and-cowbell rhythm dance game. Hand-drawn comic frogs, Swiss German and French.">
+<meta name="claude:search" content="A slow, cosy point-and-click adventure game for phones about a little frog who hops through a pond, a mushroom forest, a firefly cave and a cricket dance floor to collect three treasures for a guard frog, then slips through the garden gate to kiss a frog prince dancing in a suit to Latin music. Tap to hop, solve riddles, a light-memory puzzle and a conga-and-cowbell rhythm dance game. Hand-drawn comic frogs, Swiss German and French.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -306,7 +306,7 @@ ${o.flower?`<g transform="translate(-37 -134)">${[0,72,144,216,288].map(a=>`<ell
 ${o.suit?`<path d="M0 -93 L-11 -99 V-87Z M0 -93 L11 -99 V-87Z" fill="#e0443e" stroke="#7a1d18" stroke-width="1.5" stroke-linejoin="round"/><circle cx="0" cy="-93" r="3" fill="#e0443e" stroke="#7a1d18" stroke-width="1.2"/>`:''}${o.stache?`<path d="M0 -116 Q-10 -122 -22 -114 Q-16 -110 0 -113 Q16 -110 22 -114 Q10 -122 0 -116Z" fill="#5b3a1e"/>`:''}${o.glasses?`<g fill="none" stroke="#3a3a3a" stroke-width="2.5"><circle cx="-${ex}" cy="${ey}" r="13"/><circle cx="${ex}" cy="${ey}" r="13"/><path d="M-6 ${ey} Q0 ${ey-4} 6 ${ey}"/></g>`:''}`;
 }
 const flora=(m,arms)=>frog({skin:'#93c93b',dark:'#2f5d12',belly:'#e3f37e',mood:m,flower:1,arms});
-const prince=(m,arms)=>frog({skin:'#5fa52a',dark:'#24500c',belly:'#d7ee6a',crown:1,suit:1,mood:m,arms});
+const prince=(m,arms)=>frog({skin:'#5fa52a',dark:'#24500c',belly:'#d7ee6a',suit:1,mood:m,arms});
 const HEART='M0 6 C-14 -4 -8 -16 0 -9 C8 -16 14 -4 0 6Z';
 
 const ICON={
