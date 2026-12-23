@@ -149,10 +149,10 @@ title:'Fröschlies',fence_high:'Dä Zuun isch z höch – ich muess dur s Tor.',
 start:'Los gahts!',newgame:'Neu afange',cont:'Wiiterspiele als {name}',need_name:'Gib zersch di Name ii.',
 tap:'tippe zum wiiter ›',bag_empty:'Dis Säckli isch no leer.',pick_target:'Wo wotsch es bruuche?',use_fail:'Das bringt da nüt.',
 next:'Wiiter',kiss:'Es Müntschi gä',
-s_map:'Charte',s_pond:'Seerose-Teich',s_forest:'Pilzwald',s_cave:'Glüehwürmli-Höhli',s_stage:'D Tanzbühni',s_final:'Dä Schlossgarte',
+s_map:'Charte',s_pond:'Seerose-Teich',s_intro:'Seerose-Teich',s_forest:'Pilzwald',s_cave:'Glüehwürmli-Höhli',s_stage:'D Tanzbühni',s_final:'Dä Schlossgarte',
 map_locked:'Det hii chunsch erscht spöter.',map_done:'Das hesch scho gschafft!',
 w_dragon:'D Libelle',w_toad:'Dä alt Chrott',w_snail:'D Schnägg',w_queen:'D Glüehwürmli-Königin',w_cricket:'Dä Grille-Bandleader',w_hint:'Glüehwürmli Lilli',
-intro1:'Psst, {name}! Ich ha en Brief für dich.',
+intro1:'Psst, {name}! Was hesch du da für en Brief?',
 intro2:'«Hoi {name}! Ich warte uf dich im Schlossgarte. Din {prince}»',
 intro3:'Ich chume! Ich mach mich grad uf de Wäg.',v_what:'Öppis Goldigs, öppis wo lüüchtet und öppis Feins zum Ässe.',v_go:'Drü Schätz? Die han ich nonig… Denn gahn ich sie halt go sueche!',
 how:'Tipp uf dä Bode zum Hüpfe und uf Sache zum se aaluege. Wotsch öppis us em Säckli bruuche: zersch d Sach tippe, denn s Ziel.',
@@ -192,10 +192,10 @@ title:'Fröschlies',fence_high:'La clôture est trop haute – je dois passer pa
 start:'C’est parti !',newgame:'Nouvelle partie',cont:'Continuer ({name})',need_name:'Écris d’abord ton prénom.',
 tap:'touche pour continuer ›',bag_empty:'Ton sac est encore vide.',pick_target:'Où veux-tu l’utiliser ?',use_fail:'Ça ne sert à rien ici.',
 next:'Suite',kiss:'Faire un bisou',
-s_map:'Carte',s_pond:'L’étang aux nénuphars',s_forest:'La forêt aux champignons',s_cave:'La grotte des lucioles',s_stage:'La piste de danse',s_final:'Le jardin du château',
+s_map:'Carte',s_pond:'L’étang aux nénuphars',s_intro:'L’étang aux nénuphars',s_forest:'La forêt aux champignons',s_cave:'La grotte des lucioles',s_stage:'La piste de danse',s_final:'Le jardin du château',
 map_locked:'Tu iras là-bas plus tard.',map_done:'Tu as déjà réussi ici !',
 w_dragon:'La libellule',w_toad:'Le vieux crapaud',w_snail:'L’escargot',w_queen:'La reine des lucioles',w_cricket:'Le chef grillon',w_hint:'Luciole Lili',
-intro1:'Psst, {name} ! J’ai une lettre pour toi.',
+intro1:'Psst, {name} ! C’est quoi, cette lettre ?',
 intro2:'« Coucou {name} ! Je t’attends dans le jardin du château. Ton {prince} »',
 intro3:'J’arrive ! Je me mets tout de suite en route.',v_what:'Quelque chose de doré, quelque chose qui brille et quelque chose de bon à manger.',v_go:'Trois trésors ? Je ne les ai pas encore… Alors je pars les chercher !',
 how:'Touche le sol pour sauter et les objets pour les examiner. Pour utiliser un objet du sac : touche l’objet, puis la cible.',
@@ -366,7 +366,7 @@ function snail(x,y){return `<g data-id="snail" transform="translate(${x} ${y})">
 const F={x:200,y:530,by:530,flip:1,mood:'happy',sx:1,sy:1,hide:false,mt:0};
 let fg=null;
 const scAt=y=>.42+y*.00062;
-function renderFrog(){if(F.hide){actor.innerHTML='';fg=null;return}actor.innerHTML=`<g>${flora(F.mood,F.arms)}</g>`;fg=actor.firstChild;place()}
+function renderFrog(){if(F.hide){actor.innerHTML='';fg=null;return}actor.innerHTML=`<g>${flora(F.mood,F.arms)}${F.letter?LETTER:''}</g>`;fg=actor.firstChild;place()}
 function place(){if(!fg)return;const s=scAt(F.by);fg.setAttribute('transform',`translate(${F.x.toFixed(1)} ${F.y.toFixed(1)}) scale(${(F.flip*s*F.sx).toFixed(3)} ${(s*F.sy).toFixed(3)})`)}
 function mood(m,ms){F.mood=m;F.arms=null;renderFrog();clearTimeout(F.mt);if(ms)F.mt=setTimeout(()=>{F.mood='happy';F.arms=null;renderFrog()},ms)}
 let busy=false;
@@ -471,9 +471,30 @@ ${c?'<circle r="40" fill="#fff8" class="pulse"/>':''}<circle r="31" fill="${done
   hint:()=>'h_map'};
 
 /* pond */
+const LETTER=`<g transform="translate(0 -76) rotate(-8)"><rect x="-22" y="-15" width="44" height="30" rx="3" fill="#fffaf0" stroke="#7a5a2e" stroke-width="2.5"/><path d="M-22 -14 L0 3 L22 -14" fill="none" stroke="#7a5a2e" stroke-width="2"/><path transform="translate(0 4) scale(.75)" d="${HEART}" fill="#ff4d79" stroke="#a3123f" stroke-width="1"/></g><circle cx="-20" cy="-72" r="7" fill="#93c93b" stroke="#2f5d12" stroke-width="2.5"/><circle cx="20" cy="-78" r="7" fill="#93c93b" stroke="#2f5d12" stroke-width="2.5"/>`;
+const lilli=(x,y)=>`<g transform="translate(${x} ${y})"><g class="bob"><circle cy="16" r="16" fill="#fff36b" opacity=".45" filter="url(#glow)"/><ellipse cx="-12" cy="-10" rx="14" ry="7" fill="#ffffffcc" stroke="#9fb7c9" stroke-width="1.5" transform="rotate(-30 -12 -10)"/><ellipse cx="12" cy="-10" rx="14" ry="7" fill="#ffffffcc" stroke="#9fb7c9" stroke-width="1.5" transform="rotate(30 12 -10)"/><ellipse cy="14" rx="11" ry="13" fill="#fff36b" stroke="#a88f00" stroke-width="2"/><ellipse cy="0" rx="10" ry="9" fill="#5a4a2a" stroke="#2e2410" stroke-width="2"/><circle cy="-12" r="10" fill="#24500c" stroke="#13300a" stroke-width="2"/><circle cx="-4" cy="-13" r="3" fill="#fff"/><circle cx="4" cy="-13" r="3" fill="#fff"/><circle cx="-4" cy="-12.5" r="1.6" fill="#111"/><circle cx="4" cy="-12.5" r="1.6" fill="#111"/><path d="M-4 -7 q4 3 8 0" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><path d="M-4 -21 q-4 -8 -9 -9 M4 -21 q4 -8 9 -9" fill="none" stroke="#13300a" stroke-width="2" stroke-linecap="round"/></g></g>`;
+const pondBg=live=>`<rect x="-400" y="-600" width="1200" height="900" fill="url(#sky)"/>
+<circle cx="330" cy="80" r="34" fill="#fff6b0"/>
+<g fill="#fff" opacity=".9"><ellipse cx="80" cy="90" rx="42" ry="16"/><ellipse cx="110" cy="78" rx="28" ry="18"/><ellipse cx="240" cy="140" rx="34" ry="12"/></g>
+<path d="M-400 245 Q60 170 210 228 T800 215 V300 H-400Z" fill="#8cc66a"/>
+<rect x="-400" y="248" width="1200" height="20" fill="#7bb85a"/>
+<g ${live?'data-id="sign" ':''}transform="translate(330 252)"><rect x="-30" y="-60" width="60" height="64" fill="transparent"/><rect x="-3" y="-34" width="6" height="36" fill="#8a5a2b"/><path d="M-26 -50 H12 L24 -40 L12 -30 H-26Z" fill="#ffd166" stroke="#7a5a2e" stroke-width="2.5"/></g>
+<rect ${live?'data-id="water"':''} x="-400" y="264" width="1200" height="160" fill="#5ab3d6"/>
+<g pointer-events="none"><g stroke="#e6f7ff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"><path d="M30 300 q10 -6 20 0 t20 0"/><path d="M250 330 q10 -6 20 0 t20 0"/><path d="M140 390 q10 -6 20 0 t20 0"/><path d="M320 380 q10 -6 20 0 t20 0"/></g>
+${[[110,330,30],[230,370,24],[300,300,20],[60,385,26]].map(p=>`<g transform="translate(${p[0]} ${p[1]})"><ellipse rx="${p[2]}" ry="${p[2]*.38}" fill="#4f9a2c" stroke="#2f5d12" stroke-width="2"/><path d="M0 0 L${p[2]} -4 L${p[2]} 4Z" fill="#5ab3d6"/></g>`).join('')}
+<g transform="translate(110 322)"><circle r="7" fill="#ff8fb1" stroke="#c2185b" stroke-width="1.5"/><circle r="2.5" fill="#ffd54a"/></g></g>
+<path d="M-400 418 Q100 400 200 420 T800 412 V1300 H-400Z" fill="#9fd25e"/>
+<g stroke="#6aa83a" stroke-width="3" stroke-linecap="round" pointer-events="none">${[[40,470],[150,480],[260,500],[110,560],[240,575],[300,520],[90,520]].map(p=>`<path d="M${p[0]} ${p[1]} l-4 -10 M${p[0]} ${p[1]} l0 -12 M${p[0]} ${p[1]} l4 -10"/>`).join('')}</g>
+`;
+SC.intro={bg:'#9fd25e',start:{x:130,y:545},walk:()=>null,
+  draw:()=>`${pondBg(0)}${lilli(262,450)}`,
+  enter(){F.letter=1;F.arms='hug';renderFrog();busy=true;
+    later(()=>talk([[t('w_hint'),t('intro1')],[S.name,t('intro2')],[S.name,t('intro3')]],()=>{F.letter=0;F.arms=null;renderFrog();
+      path([[250,548],[360,552],[470,552]],()=>go('pond'))}),600)},
+  hint:()=>'how'};
 const PSP=[{x:320,y:578},{x:55,y:612},{x:352,y:470},{x:372,y:432},{x:185,y:625},{x:258,y:468},{x:128,y:575},{x:288,y:632},{x:165,y:462}];
 const flySpots=f=>f.fl||(f.fl=f.sp&&Object.keys(f.sp).length?[0,2,3]:shuffle(PSP.map((_,i)=>i)).slice(0,3));
-SC.pond={bg:'#9fd25e',start:{x:225,y:548},
+SC.pond={bg:'#9fd25e',start:()=>fs().intro?{x:225,y:548}:{x:-50,y:552},
   walk:p=>p.y>=425?{x:cl(p.x,30,370),y:cl(p.y,450,615)}:null,
   draw(){const f=fs(),sp=f.sp||{};
     const spot=[
@@ -487,19 +508,7 @@ SC.pond={bg:'#9fd25e',start:{x:225,y:548},
       i=>`<g data-id="sp6" transform="translate(128 575)">${hit(76,70,6)}${sp[6]?'<ellipse cx="0" cy="0" rx="16" ry="5" fill="#6f4b1d" opacity=".4"/>':''}<g transform="translate(${sp[6]?30:0} 0) rotate(${sp[6]?-80:0} 0 -2)"><path d="M-22 0 L-17 -34 H17 L22 0Z" fill="#d2763a" stroke="#7a3a12" stroke-width="3" stroke-linejoin="round"/><rect x="-25" y="-7" width="50" height="8" rx="3" fill="#e08a4a" stroke="#7a3a12" stroke-width="3"/></g></g>`,
       i=>`<g data-id="sp7" transform="translate(${sp[7]?318:288} 632)">${hit(62,52,6)}<ellipse cy="0" rx="18" ry="4" fill="#000" opacity=".12"/><circle cy="-16" r="16" fill="#f3d27a" stroke="#8a6a1c" stroke-width="3"/><path d="M0 -16 a4 4 0 1 1 5 3 a8 8 0 1 1 -11 -8" fill="none" stroke="#8a6a1c" stroke-width="2.5"/></g>`,
       i=>`<g data-id="sp8" transform="translate(165 462)">${hit(70,60,6)}<rect x="-14" y="-18" width="8" height="18" rx="3" fill="#f4ead2" stroke="#7a5a2e" stroke-width="2"/><path d="M-26 -16 Q-26 -36 -10 -37 Q6 -36 6 -16Z" fill="#e0443e" stroke="#7a1d18" stroke-width="2.5"/><circle cx="-16" cy="-26" r="3" fill="#fff"/><rect x="8" y="-12" width="7" height="12" rx="3" fill="#f4ead2" stroke="#7a5a2e" stroke-width="2"/><path d="M0 -10 Q0 -26 11 -27 Q22 -26 22 -10Z" fill="#e0443e" stroke="#7a1d18" stroke-width="2.5"/><circle cx="12" cy="-19" r="2.5" fill="#fff"/></g>`];
-    return `<rect x="-400" y="-600" width="1200" height="900" fill="url(#sky)"/>
-<circle cx="330" cy="80" r="34" fill="#fff6b0"/>
-<g fill="#fff" opacity=".9"><ellipse cx="80" cy="90" rx="42" ry="16"/><ellipse cx="110" cy="78" rx="28" ry="18"/><ellipse cx="240" cy="140" rx="34" ry="12"/></g>
-<path d="M-400 245 Q60 170 210 228 T800 215 V300 H-400Z" fill="#8cc66a"/>
-<rect x="-400" y="248" width="1200" height="20" fill="#7bb85a"/>
-<g data-id="sign" transform="translate(330 252)"><rect x="-30" y="-60" width="60" height="64" fill="transparent"/><rect x="-3" y="-34" width="6" height="36" fill="#8a5a2b"/><path d="M-26 -50 H12 L24 -40 L12 -30 H-26Z" fill="#ffd166" stroke="#7a5a2e" stroke-width="2.5"/></g>
-<rect data-id="water" x="-400" y="264" width="1200" height="160" fill="#5ab3d6"/>
-<g pointer-events="none"><g stroke="#e6f7ff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"><path d="M30 300 q10 -6 20 0 t20 0"/><path d="M250 330 q10 -6 20 0 t20 0"/><path d="M140 390 q10 -6 20 0 t20 0"/><path d="M320 380 q10 -6 20 0 t20 0"/></g>
-${[[110,330,30],[230,370,24],[300,300,20],[60,385,26]].map(p=>`<g transform="translate(${p[0]} ${p[1]})"><ellipse rx="${p[2]}" ry="${p[2]*.38}" fill="#4f9a2c" stroke="#2f5d12" stroke-width="2"/><path d="M0 0 L${p[2]} -4 L${p[2]} 4Z" fill="#5ab3d6"/></g>`).join('')}
-<g transform="translate(110 322)"><circle r="7" fill="#ff8fb1" stroke="#c2185b" stroke-width="1.5"/><circle r="2.5" fill="#ffd54a"/></g></g>
-<path d="M-400 418 Q100 400 200 420 T800 412 V1300 H-400Z" fill="#9fd25e"/>
-<g stroke="#6aa83a" stroke-width="3" stroke-linecap="round" pointer-events="none">${[[40,470],[150,480],[260,500],[110,560],[240,575],[300,520],[90,520]].map(p=>`<path d="M${p[0]} ${p[1]} l-4 -10 M${p[0]} ${p[1]} l0 -12 M${p[0]} ${p[1]} l4 -10"/>`).join('')}</g>
-<g data-id="toad" transform="translate(70 500)">${hit(110,140,12)}<ellipse cx="0" cy="2" rx="48" ry="16" fill="#a9a9a9" stroke="#555" stroke-width="3"/><ellipse cx="-14" cy="-4" rx="14" ry="5" fill="#d0d0d0"/><g transform="translate(0 -4) scale(.56)">${frog({skin:'#a39b4a',dark:'#4d4416',belly:'#e6dc9a',mood:f.fed?'happy':'think',arms:'hug',glasses:1})}</g></g>
+    return `${pondBg(1)}<g data-id="toad" transform="translate(70 500)">${hit(110,140,12)}<ellipse cx="0" cy="2" rx="48" ry="16" fill="#a9a9a9" stroke="#555" stroke-width="3"/><ellipse cx="-14" cy="-4" rx="14" ry="5" fill="#d0d0d0"/><g transform="translate(0 -4) scale(.56)">${frog({skin:'#a39b4a',dark:'#4d4416',belly:'#e6dc9a',mood:f.fed?'happy':'think',arms:'hug',glasses:1})}</g></g>
 ${spot.map((fn,i)=>fn(i)).join('')}`},
   tap(id){const f=fs();
     if(id.startsWith('sp')){const i=+id.slice(2),P=PSP[i];const fl=flySpots(f);approach(P.x,P.y,()=>{f.sp=f.sp||{};
@@ -838,9 +847,9 @@ function endScreen(){$('eHero').innerHTML=`<g transform="translate(-48 0)">${flo
 function redraw(){const sc=SC[S.scene];if(sc&&sc.draw)world.innerHTML=sc.draw();$('front').innerHTML=sc&&sc.front?sc.front():''}
 function go(k){clearT();banner('');sel=null;S.scene=k;save();const sc=SC[k];
   document.querySelector('main').style.background=sc.bg||'#9fd25e';$('stitle').textContent=t('s_'+k);
-  F.hide=!!sc.noFrog;const st=typeof sc.start==='function'?sc.start():sc.start;if(st)setPos(st.x,st.y);F.flip=1;F.mood='happy';
+  F.hide=!!sc.noFrog;const st=typeof sc.start==='function'?sc.start():sc.start;if(st)setPos(st.x,st.y);F.flip=1;F.mood='happy';F.letter=0;F.arms=null;
   redraw();renderFrog();renderInv();sc.enter&&sc.enter();
-  if(k==='pond'&&!fs().intro)later(()=>talk([[t('w_dragon'),t('intro1')],[t('w_dragon'),t('intro2')],[S.name,t('intro3')],[t('w_hint'),t('how')]],()=>{fs().intro=1;save()}),500)}
+  if(k==='pond'&&!fs().intro){busy=true;later(()=>path([[70,552],[225,548]],()=>talk([[t('w_hint'),t('how')]],()=>{fs().intro=1;save()})),300)}}
 function toSvg(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
 svg.addEventListener('click',e=>{if(busy||dOpen||S.scene==='start')return;AC();
   const sc=SC[S.scene],el=e.target.closest('[data-id]'),p=toSvg(e);
@@ -864,7 +873,7 @@ $('bLang').onclick=()=>{S.lang=S.lang==='fr'?'gsw':'fr';save();applyLang()};
 $('bSnd').onclick=()=>{S.mute=!S.mute;save();applyLang();if(!S.mute){AC();snd.croak()}};
 $('bHint').onclick=()=>{if(dOpen||S.scene==='start')return;AC();talk([[t('w_hint'),t(SC[S.scene].hint())]])};
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();applyLang()});
-function begin(name){const keep={lang:S.lang,mute:S.mute,dress:S.dress};S=Object.assign(fresh(),keep,{name});if(name.toLowerCase()==='diane')S.prince='Ändu';save();$('startScr').hidden=true;$('endScr').hidden=true;AC();snd.croak();go('pond')}
+function begin(name){const keep={lang:S.lang,mute:S.mute,dress:S.dress};S=Object.assign(fresh(),keep,{name});if(name.toLowerCase()==='diane')S.prince='Ändu';save();$('startScr').hidden=true;$('endScr').hidden=true;AC();snd.croak();go('intro')}
 $('bGo').onclick=()=>{const n=$('nm').value.trim();if(!n){$('sErr').textContent=t('need_name');$('nm').focus();return}begin(n)};
 $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('bGo').click()});
 $('nm').addEventListener('input',()=>{$('sErr').textContent=''});
