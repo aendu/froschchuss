@@ -22,12 +22,12 @@ header button{width:44px;height:44px;border-radius:50%;border:0;background:#ffff
 header svg{width:24px;height:24px}
 main{flex:1;position:relative;overflow:hidden;background:#9fd25e}
 #svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#inv{display:flex;gap:10px;align-items:center;padding:8px 12px calc(env(safe-area-inset-bottom) + 8px);background:var(--g);min-height:80px;overflow-x:auto}
+#inv{display:flex;gap:10px;align-items:center;padding:24px 18px calc(env(safe-area-inset-bottom) + 12px);background-color:var(--bag,#4d4d4d);background-repeat:no-repeat;background-position:top center;border-top:3px solid var(--bagd,#1a1a1a);border-radius:26px 26px 0 0;outline:2px dashed var(--stitch,#ffffff55);outline-offset:-9px;min-height:80px;overflow-x:auto}
 .slot{flex:none;width:62px;height:62px;border-radius:18px;background:#ffffff26;border:3px solid transparent;position:relative;display:grid;place-items:center;padding:0;transition:transform .15s}
 .slot.sel{border-color:#ffe066;background:#ffffff55;transform:translateY(-5px)}
 .slot svg{width:46px;height:46px}
 .slot b{position:absolute;right:-6px;top:-7px;background:var(--pink);color:#fff;border-radius:11px;font-size:14px;padding:0 7px;line-height:22px}
-.empty{color:#ffffffbb;font-size:15px;padding-left:4px}
+.empty{color:var(--bagt,#fff);opacity:.85;font-size:15px;padding-left:4px}
 #banner{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:none;background:#fffdf2ee;border:3px solid var(--gd);border-radius:18px;padding:6px 16px;font-weight:600;font-size:17px;text-align:center;pointer-events:none;max-width:92%}
 .nt{position:relative;height:46px;margin:6px auto 0;background:linear-gradient(#0000 10px,#7a5a2e55 10px,#7a5a2e55 12px,#0000 12px,#0000 34px,#7a5a2e55 34px,#7a5a2e55 36px,#0000 36px)}
 .nt b{position:absolute;left:0;width:22px;height:22px}.nt svg{width:22px;height:22px}
@@ -272,6 +272,12 @@ const snd={
 
 /* ---------- drawings ---------- */
 const DCOL={black:['#2b2b2b','#0d0d0d','#f4f4f4'],teal:['#2a9d8f','#17605a','#c4ece6'],red:['#d7263d','#7f0f1e','#ffe1e1'],mustard:['#F7CE3B','#9a7a08','#fff8dc']};
+const BAG={black:['#6b6b6b','#1a1a1a','#fff','#ffffff66'],teal:['#5cc2b5','#17605a','#0f3f3a','#ffffff77'],red:['#ea6575','#7f0f1e','#fff','#ffffff66'],mustard:['#fadf78','#9a7a08','#4a3a00','#9a7a0866']};
+const MINIBAG=k=>{const [c,d]=BAG[k]||BAG.black;return `<path d="M-19 -103 L36 -68" stroke="${d}" stroke-width="3" stroke-linecap="round"/><path d="M24 -70 H54 L58 -44 Q58 -38 52 -38 H26 Q20 -38 20 -44Z" fill="${c}" stroke="${d}" stroke-width="3" stroke-linejoin="round"/><path d="M24 -70 H54 V-62 Q39 -52 24 -62Z" fill="${d}" opacity=".3"/><circle cx="39" cy="-57" r="3.5" fill="#f5c518" stroke="#a87c00" stroke-width="1.4"/>`};
+function setBag(){const [c,d,tx,st]=BAG[S.dress]||BAG.black,el=$('inv');if(!el)return;
+  el.style.setProperty('--bag',c);el.style.setProperty('--bagd',d);el.style.setProperty('--bagt',tx);el.style.setProperty('--stitch',st);
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="76" height="30" viewBox="0 0 76 30"><path d="M6 0 H70 V6 Q70 20 38 26 Q6 20 6 6Z" fill="${d}" fill-opacity=".32"/><path d="M27 10 H49" stroke="#a87c00" stroke-width="3" stroke-linecap="round"/><path d="M27 10 H49" stroke="#f5c518" stroke-width="1.6" stroke-linecap="round"/><circle cx="33" cy="15" r="5.5" fill="#f5c518" stroke="#a87c00" stroke-width="1.6"/><circle cx="43" cy="15" r="5.5" fill="#f5c518" stroke="#a87c00" stroke-width="1.6"/><circle cx="31.5" cy="13.5" r="1.6" fill="#fff6c2"/><circle cx="41.5" cy="13.5" r="1.6" fill="#fff6c2"/></svg>`;
+  el.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(svg)}")`}
 const DRESS=(DC,DCD,DCL)=>`<ellipse cx="0" cy="-80" rx="29" ry="31" fill="${DC}" stroke="${DCD}" stroke-width="3"/><path d="M-23 -70 Q-40 -56 -47 -42 Q0 -31 47 -42 Q40 -56 23 -70Z" fill="${DC}" stroke="${DCD}" stroke-width="3" stroke-linejoin="round"/><path d="M-12 -68 L-22 -40 M0 -66 V-36 M12 -68 L22 -40" stroke="${DCD}" stroke-width="1.6" opacity=".55"/><path d="M-15 -96 Q-8 -84 0 -91 Q8 -84 15 -96Z" fill="${DCL}" stroke="${DCD}" stroke-width="2"/><path d="M-26 -70 Q0 -63 26 -70" stroke="${DCD}" stroke-width="3" fill="none"/>`;
 function frog(o={}){
   const s=o.skin||'#93c93b',d=o.dark||'#2f5d12',b=o.belly||'#e3f37e',m=o.mood||'happy';
@@ -301,7 +307,7 @@ function frog(o={}){
 <g transform="scale(${o.slim||1} 1)">${LL('M-12 -50 C-19 -34 -21 -18 -18 -5',5)}${LL('M12 -50 C19 -34 21 -18 18 -5',5)}${toes(-18)}${toes(18)}
 <ellipse cx="0" cy="-78" rx="29" ry="35" fill="${s}" stroke="${d}" stroke-width="3"/>
 <ellipse cx="0" cy="-73" rx="20" ry="25" fill="${b}"/><ellipse cx="-9" cy="-84" rx="5" ry="8" fill="#fff" opacity=".35"/>
-${o.dress?DRESS(...(DCOL[o.dress]||DCOL.black)):''}${o.suit?`<ellipse cx="0" cy="-78" rx="29" ry="35" fill="${SU}" stroke="#141c38" stroke-width="3"/><path d="M-14 -104 L0 -62 L14 -104Z" fill="#fff"/><path d="M-14 -104 L-3 -76 L-19 -88Z M14 -104 L3 -76 L19 -88Z" fill="#1d2848" stroke="#141c38" stroke-width="1.5"/><circle cx="0" cy="-55" r="2.5" fill="#f5c518"/><circle cx="0" cy="-46" r="2.5" fill="#f5c518"/><path d="M14 -86 l8 -2 l-1 5Z" fill="#ff8fb1"/>`:''}
+${o.dress?DRESS(...(DCOL[o.dress]||DCOL.black)):''}${o.bag?MINIBAG(o.bag):''}${o.suit?`<ellipse cx="0" cy="-78" rx="29" ry="35" fill="${SU}" stroke="#141c38" stroke-width="3"/><path d="M-14 -104 L0 -62 L14 -104Z" fill="#fff"/><path d="M-14 -104 L-3 -76 L-19 -88Z M14 -104 L3 -76 L19 -88Z" fill="#1d2848" stroke="#141c38" stroke-width="1.5"/><circle cx="0" cy="-55" r="2.5" fill="#f5c518"/><circle cx="0" cy="-46" r="2.5" fill="#f5c518"/><path d="M14 -86 l8 -2 l-1 5Z" fill="#ff8fb1"/>`:''}
 ${o.spear?`<path d="M34 4 V-196" stroke="#6b4421" stroke-width="5" stroke-linecap="round"/><path d="M34 -218 L26 -194 H42Z" fill="#cfd6e6" stroke="#4a5560" stroke-width="2"/>`:''}${AR.map(a=>LL(a[0],4)+`<circle cx="${a[1]}" cy="${a[2]}" r="4.5" fill="${s}" stroke="${d}" stroke-width="2"/>`).join('')}</g>
 ${o.helmet?`<path d="M-17 -150 Q-17 -174 0 -175 Q17 -174 17 -150Z" fill="#b8c2cc" stroke="#4a5560" stroke-width="3"/><path d="M0 -175 Q8 -194 26 -194 Q14 -184 12 -170" fill="#e0443e" stroke="#7a1d18" stroke-width="2"/>`:''}
 <circle cx="-${ex}" cy="${ey}" r="14" fill="${s}" stroke="${d}" stroke-width="3"/><circle cx="${ex}" cy="${ey}" r="14" fill="${s}" stroke="${d}" stroke-width="3"/>
@@ -314,7 +320,7 @@ ${o.crown?`<path d="M-13 -150 L-16 -168 L-7 -159 L0 -172 L7 -159 L16 -168 L13 -1
 ${o.flower?`<g transform="translate(-37 -134)">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-6" rx="4" ry="6" fill="#ff8fb1" stroke="#c2185b" stroke-width="1.2" transform="rotate(${a})"/>`).join('')}<circle r="3.5" fill="#ffd54a"/></g>`:''}
 ${o.suit?`<path d="M0 -93 L-11 -99 V-87Z M0 -93 L11 -99 V-87Z" fill="#e0443e" stroke="#7a1d18" stroke-width="1.5" stroke-linejoin="round"/><circle cx="0" cy="-93" r="3" fill="#e0443e" stroke="#7a1d18" stroke-width="1.2"/>`:''}${o.stache?`<path d="M0 -116 Q-10 -122 -22 -114 Q-16 -110 0 -113 Q16 -110 22 -114 Q10 -122 0 -116Z" fill="#5b3a1e"/>`:''}${o.glasses?`<g fill="none" stroke="#3a3a3a" stroke-width="2.5"><circle cx="-${ex}" cy="${ey}" r="13"/><circle cx="${ex}" cy="${ey}" r="13"/><path d="M-6 ${ey} Q0 ${ey-4} 6 ${ey}"/></g>`:''}`;
 }
-const flora=(m,arms)=>frog({skin:'#93c93b',dark:'#2f5d12',belly:'#e3f37e',mood:m,flower:1,dress:S.dress,slim:.8,arms});
+const flora=(m,arms)=>frog({skin:'#93c93b',dark:'#2f5d12',belly:'#e3f37e',mood:m,flower:1,dress:S.dress,bag:S.dress||'black',slim:.8,arms});
 const prince=(m,arms)=>frog({skin:'#5fa52a',dark:'#24500c',belly:'#d7ee6a',suit:1,mood:m,arms});
 const HEART='M0 6 C-14 -4 -8 -16 0 -9 C8 -16 14 -4 0 6Z';
 
@@ -409,7 +415,7 @@ function hearts(x,y,n){for(let i=0;i<n;i++){const g=document.createElementNS(NS,
 /* ---------- inventory ---------- */
 const ITEMS=['fly','boat','flower','crystal','cake'];
 let sel=null;
-function renderInv(){const has=ITEMS.filter(k=>S.inv[k]>0);
+function renderInv(){setBag();const has=ITEMS.filter(k=>S.inv[k]>0);
   $('inv').innerHTML=has.length?has.map(k=>`<button class="slot${sel===k?' sel':''}" data-k="${k}" aria-label="${esc(t('it_'+k))}">${ICON[k]}${S.inv[k]>1?`<b>${S.inv[k]}</b>`:''}</button>`).join(''):`<span class="empty">${esc(t('bag_empty'))}</span>`}
 $('inv').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||busy||dOpen)return;AC();snd.click();sel=sel===b.dataset.k?null:b.dataset.k;renderInv();if(sel)toast(t('it_'+sel)+' · '+t('pick_target'))});
 function give(k,n=1){S.inv[k]=(S.inv[k]||0)+n;save();renderInv();snd.pick()}
@@ -879,7 +885,7 @@ $('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('bGo').click()});
 $('nm').addEventListener('input',()=>{$('sErr').textContent=''});
 $('bCont').onclick=()=>{$('startScr').hidden=true;AC();go(S.scene)};
 $('bAgain').onclick=()=>{S=Object.assign(fresh(),{lang:S.lang,mute:S.mute,dress:S.dress});save();$('nm').value='';$('endScr').hidden=true;$('startScr').hidden=false;applyLang()};
-function drawHero(){$('sHero').innerHTML=`<g transform="translate(-72 0)">${flora('big')}</g><g transform="translate(78 0) scale(-.92 .92)">${prince('happy','hug')}</g>
+function drawHero(){setBag();$('sHero').innerHTML=`<g transform="translate(-72 0)">${flora('big')}</g><g transform="translate(78 0) scale(-.92 .92)">${prince('happy','hug')}</g>
 <g class="pulse"><path transform="translate(4 -150) scale(2.2)" d="${HEART}" fill="#ff4d79" stroke="#a3123f" stroke-width="1"/></g>`;
   document.querySelectorAll('.dress button').forEach(b=>{b.style.background=DCOL[b.dataset.c][0];b.classList.toggle('on',b.dataset.c===S.dress)})}
 document.querySelectorAll('.dress button').forEach(b=>b.onclick=()=>{S.dress=b.dataset.c;save();drawHero();AC();snd.click()});
