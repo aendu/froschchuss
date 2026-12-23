@@ -22,7 +22,8 @@ header button{width:44px;height:44px;border-radius:50%;border:0;background:#ffff
 header svg{width:24px;height:24px}
 main{flex:1;position:relative;overflow:hidden;background:#9fd25e}
 #svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#inv{display:flex;gap:10px;align-items:center;padding:24px 18px calc(env(safe-area-inset-bottom) + 12px);background-color:var(--bag,#4d4d4d);background-repeat:no-repeat;background-position:top center;border-top:3px solid var(--bagd,#1a1a1a);border-radius:26px 26px 0 0;outline:2px dashed var(--stitch,#ffffff55);outline-offset:-9px;min-height:80px;overflow-x:auto}
+#inv{display:flex;gap:10px;align-items:center;padding:24px 18px calc(env(safe-area-inset-bottom) + 12px);background-color:var(--bag,#4d4d4d);background-repeat:no-repeat;background-position:top center;border-top:3px solid var(--bagd,#1a1a1a);border-radius:26px 26px 0 0;outline:2px dashed var(--stitch,#ffffff55);outline-offset:-9px;box-sizing:border-box;flex:none;height:calc(101px + env(safe-area-inset-bottom));overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#inv::-webkit-scrollbar{display:none}
 .slot{flex:none;width:62px;height:62px;border-radius:18px;background:#ffffff26;border:3px solid transparent;position:relative;display:grid;place-items:center;padding:0;transition:transform .15s}
 .slot.sel{border-color:#ffe066;background:#ffffff55;transform:translateY(-5px)}
 .slot svg{width:46px;height:46px}
